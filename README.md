@@ -4,15 +4,17 @@ Backtest et suivi quotidien d'une stratégie qui copie les positions 13F des ges
 
 Le tableau de bord est publié avec GitHub Pages à partir du dossier `docs/`.
 
-## La stratégie
+## Ce que montre le site
 
-- **Univers :** 49 gestionnaires qui déposent un formulaire 13F (`data/funds.json`).
-- **Rééquilibrage :** à la clôture de la séance qui suit la date limite de dépôt (fin de trimestre + 45 jours).
-- **Note :** pour chaque gestionnaire, rendement excédentaire moyen sur SPY de ses 20 plus grosses positions publiées, sur les 4 derniers trimestres.
-- **Portefeuille :** les 5 gestionnaires les mieux notés, pondérés selon leur score. Les titres détenus en commun sont additionnés.
-- **Frais :** 10 points de base sur les montants échangés. Rendements de prix, sans les dividendes.
+Les courbes de rendement de gestionnaires choisis (`data/selection.json`), chacun copié séparément, comparés au S&P 500 (SPY) et au Nasdaq-100 (QQQ) :
 
-Les variantes (8 trimestres, 10 fonds, poids égaux, long-short) et les portefeuilles témoins (fonds tirés au hasard, consensus 13F) sont calculés à chaque mise à jour.
+- **Règle :** les 10 plus grosses positions de chaque 13F (sans options), pondérées par la valeur déclarée.
+- **Achat :** à la clôture de la séance qui suit la date limite de dépôt (fin de trimestre + 45 jours).
+- **Détention :** jusqu'au dépôt suivant. Dividendes inclus, sans frais.
+
+Pour changer la liste, modifiez `data/selection.json`. Les gestionnaires hors des 49 de l'étude Tradytics sont déclarés dans `data/extra_funds.json`.
+
+Le moteur de backtest de l'étude Tradytics (`src/backtest.py`) reste dans le dépôt, mais n'est plus affiché.
 
 ## Données
 

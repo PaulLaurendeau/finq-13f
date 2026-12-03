@@ -32,6 +32,6 @@ echo "::group::Prices: latest sessions"
 python src/prices.py update
 echo "::endgroup::"
 
-echo "::group::Backtest and site data"
-python src/report.py
+echo "::group::Manager curves and site data"
+python src/superinvestors.py
 echo "::endgroup::"

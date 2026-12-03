@@ -3,291 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FINQ 13F — Copier les meilleurs gestionnaires</title>
+<title>Superinvestisseurs — courbes de rendement</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
 <style>
 :root {
   color-scheme: light;
-  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e3e3df;
-  --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
-  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
-  --good: #0a7d2c; --bad: #c4302b;
+  --page: #f9f9f9; --surface: #ffffff; --border: #e3e3df;
+  --ink: #191919; --ink-2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac;
+  --s6: #008a17; --s7: #6a4ce2; --s8: #ec4647;
+  --bench1: #3d3d3d; --bench2: #9a9a9a;
+  --up: #006c10; --down: #c4302b;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
-    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
-    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
-    --good: #3fbf62; --bad: #eb6263;
+    --page: #0b0b0b; --surface: #191919; --border: #2c2c2c;
+    --ink: #efefef; --ink-2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b;
+    --s6: #0aac23; --s7: #9887ef; --s8: #eb6263;
+    --bench1: #d0d0d0; --bench2: #7a7a7a;
+    --up: #53c556; --down: #eb6263;
   }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+body { margin: 0; background: var(--page); color: var(--ink);
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
 h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
-h2 { font-size: 18px; margin: 0 0 12px; }
-.sub { color: var(--text-secondary); margin: 0 0 22px; }
-.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
-  padding: 18px 20px; margin-bottom: 18px; }
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
-.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
-.tile .label { color: var(--text-secondary); font-size: 13px; }
-.tile .value { font-size: 26px; font-weight: 650; margin: 2px 0; font-variant-numeric: tabular-nums; }
-.tile .cmp { color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
-.pos { color: var(--good); } .neg { color: var(--bad); }
-.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
-.seg button { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
-  padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+h2 { font-size: 18px; margin: 0; }
+.sub { color: var(--ink-2); margin: 0 0 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+.head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 4px; }
+.head h2 { flex: 1; }
+.note { color: var(--ink-2); font-size: 13px; margin: 0 0 10px; }
+.seg button { border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
 .seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; }
 .seg button + button { border-left: none; }
-.seg button.on { background: var(--text-primary); color: var(--surface-1); }
-.chart { position: relative; height: 360px; } .chart.small { height: 190px; }
+.seg button.on { background: var(--ink); color: var(--surface); }
+.chart { position: relative; height: 430px; }
+.chart.mid { height: 360px; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 8px 0 10px; font-size: 13px; }
+.legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; color: var(--ink); padding: 2px 0; }
+.legend button.off { opacity: .35; }
+.legend svg { flex: none; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
-th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
-th { color: var(--text-secondary); font-weight: 550; font-size: 13px; }
-td.n, th.n { text-align: right; }
-.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
-.muted { color: var(--text-secondary); font-size: 13px; }
-details summary { cursor: pointer; padding: 4px 0; }
-.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px;
-  border: 1px solid var(--border); color: var(--text-secondary); margin: 1px 3px 1px 0; }
-.bar { height: 6px; background: var(--series-1); border-radius: 3px; }
-#holdings tr.more { display: none; } #holdings.all tr.more { display: table-row; }
-.seg-btn { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
-  padding: 6px 12px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
-footer { color: var(--text-secondary); font-size: 13px; margin-top: 30px; }
+th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--ink-2); font-weight: 550; font-size: 12.5px; vertical-align: bottom; white-space: normal; }
+tr.bench td { color: var(--ink-2); }
+.pos { color: var(--up); } .neg { color: var(--down); }
+.scroll { overflow-x: auto; }
+.key { display: inline-block; width: 18px; vertical-align: middle; margin-right: 6px; }
+details { border-bottom: 1px solid var(--border); padding: 8px 0; }
+details summary { cursor: pointer; }
+details table { margin-top: 8px; font-size: 13.5px; }
+details td:nth-child(2) { text-align: left; white-space: normal; }
+footer { color: var(--ink-2); font-size: 13px; margin-top: 26px; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Copier les gestionnaires 13F les mieux classés</h1>
+  <h1>Superinvestisseurs — courbes de rendement</h1>
   <p class="sub" id="sub">Chargement…</p>
 
-  <div class="tiles" id="tiles"></div>
-
   <section class="card">
-    <div class="row">
-      <h2 style="margin:0;flex:1">Valeur du portefeuille (1 $ investi)</h2>
-      <div class="seg" id="range"></div>
-      <div class="seg" id="scale"><button data-v="linear" class="on">Linéaire</button><button data-v="logarithmic">Log</button></div>
-    </div>
-    <div class="chart"><canvas id="navChart" aria-label="Valeur du portefeuille comparée à SPY"></canvas></div>
-    <h2 style="margin:18px 0 6px">Repli depuis le sommet</h2>
-    <div class="chart small"><canvas id="ddChart" aria-label="Drawdown"></canvas></div>
-  </section>
-
-  <div class="grid2">
-    <section class="card">
-      <h2>Fonds retenus</h2>
-      <p class="muted" id="selNote"></p>
-      <table id="selected"></table>
-    </section>
-    <section class="card">
-      <h2>Prochain rééquilibrage</h2>
-      <div id="next"></div>
-    </section>
-  </div>
-
-  <section class="card">
-    <h2>Positions actuelles</h2>
-    <p class="muted">Poids cible fixé au dernier rééquilibrage ; le poids actuel dérive avec les prix jusqu'au prochain.</p>
-    <table id="holdings"></table>
-    <p><button id="moreBtn" hidden class="seg-btn"></button></p>
+    <div class="head"><h2 id="t1">Depuis le départ du fonds le plus récent</h2>
+      <div class="seg" data-chart="c1"><button data-v="linear" class="on">Linéaire</button><button data-v="logarithmic">Log</button></div></div>
+    <p class="note" id="n1"></p>
+    <div class="legend" id="l1"></div>
+    <div class="chart"><canvas id="c1" aria-label="Rendement cumulé depuis le départ commun"></canvas></div>
   </section>
 
   <section class="card">
-    <h2>Classement des gestionnaires au dernier rééquilibrage</h2>
-    <p class="muted">Score = rendement excédentaire moyen sur SPY des positions publiées, sur les 4 derniers trimestres.</p>
-    <table id="ranking"></table>
+    <div class="head"><h2 id="t2">Depuis 2013</h2>
+      <div class="seg" data-chart="c2"><button data-v="linear">Linéaire</button><button data-v="logarithmic" class="on">Log</button></div></div>
+    <p class="note" id="n2"></p>
+    <div class="legend" id="l2"></div>
+    <div class="chart"><canvas id="c2" aria-label="Rendement cumulé depuis 2013"></canvas></div>
   </section>
 
   <section class="card">
-    <h2>Rendement par trimestre de détention</h2>
-    <div class="chart"><canvas id="perChart" aria-label="Rendement par trimestre"></canvas></div>
-  </section>
-
-  <div class="grid2">
-    <section class="card"><h2>Variantes</h2><p class="muted">Mêmes dates, mêmes frais.</p><table id="variants"></table></section>
-    <section class="card"><h2>Portefeuilles témoins</h2><table id="controls"></table>
-      <h2 style="margin-top:20px">Sensibilité aux frais</h2><table id="fees"></table>
-      <h2 style="margin-top:20px">Sous-périodes</h2><table id="subp"></table></section>
-  </div>
-
-  <section class="card">
-    <h2>Journal des rééquilibrages</h2>
-    <div id="log"></div>
+    <div class="head"><h2 id="t3">Année en cours</h2></div>
+    <p class="note">Base 0 % à la dernière clôture de l'année précédente.</p>
+    <div class="legend" id="l3"></div>
+    <div class="chart mid"><canvas id="c3" aria-label="Rendement de l'année en cours"></canvas></div>
   </section>
 
   <section class="card">
-    <h2>Méthode</h2>
-    <p>Réplication de l'étude Tradytics « Can copying hedge fund holdings beat the market? ». 49 gestionnaires déclarant un formulaire 13F.
-    À chaque rééquilibrage (fin de trimestre + 45 jours, à la clôture de la séance suivante), chaque gestionnaire est noté selon le rendement
-    excédentaire sur SPY de ses 20 plus grosses positions publiées, sur les 4 derniers trimestres. Les 5 meilleurs forment le portefeuille,
-    pondérés selon leur score. Frais de 10 points de base sur les montants échangés. Rendements de prix (dividendes exclus).</p>
-    <p class="muted">Sources : SEC EDGAR (formulaires 13F), fichiers SEC des défauts de livraison (correspondance CUSIP → symbole),
-    EODHD (historique des prix) et Yahoo Finance (mises à jour quotidiennes). Portefeuille fictif à des fins de recherche ; ceci n'est pas un conseil financier.
-    Les 13F sont publiés jusqu'à 45 jours après la fin du trimestre et ne montrent que les positions longues américaines.</p>
+    <div class="head"><h2>Rendements</h2></div>
+    <p class="note">Avec dividendes, sans frais. « Par an » = rendement annuel composé.</p>
+    <div class="scroll"><table id="perf"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Positions copiées actuellement</h2></div>
+    <p class="note" id="posnote"></p>
+    <div id="positions"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin-bottom:8px">Méthode</h2>
+    <p>Chaque gestionnaire est copié séparément à partir de ses formulaires 13F : ses <span id="topn">10</span> plus grosses positions
+    (actions et FNB, sans options), pondérées par la valeur déclarée, achetées à la clôture de la séance qui suit la date limite de dépôt
+    (fin de trimestre + 45 jours) et conservées jusqu'au dépôt suivant. Rendements avec dividendes réinvestis, sans frais.</p>
+    <p class="note">Sources : SEC EDGAR (13F), fichiers SEC des défauts de livraison (correspondance CUSIP → symbole), EODHD et Yahoo Finance (cours).
+    Les 13F ne montrent que les positions longues américaines, avec jusqu'à 45 jours de retard. Portefeuilles fictifs à des fins de recherche ; ce n'est pas un conseil financier.</p>
   </section>
   <footer id="foot"></footer>
 </main>
 <script>
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const pct = (x, d = 1) => x == null ? "—" : (x * 100).toFixed(d).replace(".", ",") + " %";
-const num = (x, d = 2) => x == null ? "—" : x.toFixed(d).replace(".", ",");
 const sign = x => x == null ? "" : (x >= 0 ? "pos" : "neg");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const frDate = s => new Date(s + "T12:00:00").toLocaleDateString("fr-CA", {day: "numeric", month: "long", year: "numeric"});
 
+// Fixed colour per entity (never by rank); the 9th fund reuses slot 1 with a dash.
+const STYLE = {
+  "madison-avenue": ["--s1", []], "elliott-management": ["--s2", []], "whale-rock": ["--s3", []],
+  "duan-yongping": ["--s4", []], "duquesne-family-office": ["--s5", []], "sachem-head": ["--s6", []],
+  "renaissance-technologies": ["--s7", []], "donald-smith": ["--s8", []], "fundsmith": ["--s1", [7, 4]],
+  "SPY": ["--bench1", [5, 4]], "QQQ": ["--bench2", [2, 3]],
+};
+const styleOf = id => STYLE[id] || ["--ink-2", []];
+const charts = {};
+
 fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(render);
 
 function render(D) {
-  const M = D.metrics.strategy, S = D.metrics.spy;
   document.getElementById("sub").textContent =
-    `Dernière séance : ${frDate(D.last_session)} · backtest depuis le ${frDate(D.start)} · suivi en direct depuis le ${frDate(D.live_since)}`;
-  const tiles = [
-    ["Rendement annualisé", pct(M.annual_return), `SPY ${pct(S.annual_return)}`, M.annual_return - S.annual_return],
-    ["Depuis le dernier rééquilibrage", pct(D.current.return_since_rebalance.strategy),
-      `SPY ${pct(D.current.return_since_rebalance.spy)}`, D.current.return_since_rebalance.strategy - D.current.return_since_rebalance.spy],
-    ["Depuis le début de l'année", pct(D.ytd.strategy), `SPY ${pct(D.ytd.spy)}`, D.ytd.strategy - D.ytd.spy],
-    ["Ratio de Sharpe", num(M.sharpe), `IC 95 % ${num(M.sharpe_ci[0])} à ${num(M.sharpe_ci[1])} · SPY ${num(S.sharpe)}`, null],
-    ["Repli maximal", pct(M.max_drawdown), `SPY ${pct(S.max_drawdown)}`, null],
-    ["Bêta face à SPY", num(M.beta), `alpha ${pct(M.alpha_annual)}/an (t = ${num(M.alpha_t)})`, null],
-  ];
-  document.getElementById("tiles").innerHTML = tiles.map(([l, v, c, d]) =>
-    `<div class="tile"><div class="label">${l}</div><div class="value ${d == null ? "" : sign(d)}">${v}</div><div class="cmp">${c}</div></div>`).join("");
+    `Dernière séance : ${frDate(D.last_session)} · prochain achat simulé (nouveaux 13F) : ${frDate(D.next_purchase)}`;
+  document.getElementById("topn").textContent = D.top_holdings;
+  const label = Object.fromEntries(D.series_meta.map(m => [m.id, m.label]));
+  const funds = D.series_meta.filter(m => m.kind === "fund").map(m => m.id);
+  const benches = D.series_meta.filter(m => m.kind === "benchmark").map(m => m.id);
+  const youngest = funds.reduce((a, b) => D.table[a].start > D.table[b].start ? a : b);
+  const idxOf = day => D.dates.findIndex(d => d >= day);
 
-  charts(D);
+  document.getElementById("t1").textContent = `Depuis le ${frDate(D.common_start)}`;
+  document.getElementById("n1").textContent =
+    `Départ commun des ${funds.length} gestionnaires : premier achat possible pour ${label[youngest]}, le plus récent. Base 0 % à cette date.`;
+  const longs = D.long_ids;
+  document.getElementById("t2").textContent = `Depuis le ${frDate(D.oldest_start)}`;
+  const shortOnes = funds.filter(f => !longs.includes(f)).map(f => label[f]);
+  document.getElementById("n2").textContent =
+    `Les ${longs.length} gestionnaires dont les 13F remontent à 2013. Absents faute d'historique aussi long : ${shortOnes.join(", ")}. Échelle log par défaut : une même pente = un même rendement annuel.`;
 
-  const C = D.current;
-  document.getElementById("selNote").textContent = `Rééquilibrage du ${frDate(C.rebalance_date)}.`;
-  document.getElementById("selected").innerHTML =
-    `<tr><th>Gestionnaire</th><th class="n">Score</th><th class="n">Poids</th></tr>` +
-    C.selected.map(s => `<tr><td>${esc(s.name)}</td><td class="n ${sign(s.score)}">${pct(s.score)}</td><td class="n">${pct(s.weight)}</td></tr>`).join("");
+  const y = D.last_session.slice(0, 4);
+  const ytdStart = Math.max(0, D.dates.findIndex(d => d.slice(0, 4) === y) - 1);
+  makeChart("c1", "l1", D, [...funds, ...benches], idxOf(D.common_start), "linear");
+  makeChart("c2", "l2", D, [...longs, ...benches], idxOf(D.oldest_start), "logarithmic");
+  makeChart("c3", "l3", D, [...funds, ...benches], ytdStart, "linear");
 
-  const N = D.next_rebalance;
-  const days = N ? Math.ceil((new Date(N.date + "T16:00:00") - new Date()) / 864e5) : null;
-  document.getElementById("next").innerHTML = N ?
-    `<p style="font-size:24px;font-weight:650;margin:4px 0">${frDate(N.date)}</p>
-     <p class="muted">${days > 0 ? `Dans ${days} jours. ` : ""}Formulaires 13F du trimestre terminé le ${frDate(N.quarter_end)}
-     (date limite de dépôt : 45 jours après). Les nouveaux dépôts sont intégrés automatiquement ; le portefeuille change à la clôture de cette séance.</p>
-     <p class="muted">Données : ${D.data.filings.toLocaleString("fr-CA")} formulaires 13F, dernier déposé le ${frDate(D.data.latest_filing)}.</p>` : "—";
+  // performance table, sorted by return since the common start
+  const ids = [...funds].sort((a, b) => (D.table[b].since_common ?? -9) - (D.table[a].since_common ?? -9)).concat(benches);
+  const key = id => { const [v, dash] = styleOf(id); return `<svg class="key" width="18" height="8"><line x1="0" y1="4" x2="18" y2="4" stroke="${css(v)}" stroke-width="2.5" stroke-dasharray="${dash.join(" ")}"/></svg>`; };
+  const cs = D.common_start;
+  document.getElementById("perf").innerHTML =
+    `<tr><th>Gestionnaire</th><th>Depuis le ${cs.slice(8)}/${cs.slice(5, 7)}/${cs.slice(0, 4)}<br>(cumul)</th><th>par an</th>
+     <th>Depuis 2013<br>par an</th><th>${y}</th><th>3 mois</th><th>1 an</th><th>3 ans<br>par an</th><th>5 ans<br>par an</th><th>Repli max</th><th>Données depuis</th></tr>` +
+    ids.map(id => { const t = D.table[id]; const b = benches.includes(id);
+      return `<tr class="${b ? "bench" : ""}"><td>${key(id)}${esc(label[id])}</td>
+      <td class="${sign(t.since_common)}">${pct(t.since_common, 0)}</td><td>${pct(t.since_common_cagr)}</td>
+      <td>${pct(t.since_oldest_cagr)}</td><td class="${sign(t.ytd)}">${pct(t.ytd)}</td><td class="${sign(t.m3)}">${pct(t.m3)}</td>
+      <td class="${sign(t.y1)}">${pct(t.y1)}</td><td>${pct(t.y3)}</td><td>${pct(t.y5)}</td><td>${pct(t.max_dd, 0)}</td>
+      <td>${b ? "—" : t.start}</td></tr>`; }).join("");
 
-  document.getElementById("holdings").innerHTML =
-    `<tr><th>Titre</th><th>Nom</th><th class="n">Poids cible</th><th class="n">Poids actuel</th><th class="n">Depuis le rééq.</th><th>Détenu par</th></tr>` +
-    C.holdings.map((h, i) => `<tr class="${i >= 25 ? "more" : ""}"><td><b>${esc(h.code)}</b></td><td>${esc(h.name)}</td><td class="n">${pct(h.target_weight)}</td>
-      <td class="n">${pct(h.current_weight)}</td><td class="n ${sign(h.return_since_rebalance)}">${pct(h.return_since_rebalance)}</td>
-      <td>${h.funds.map(f => `<span class="pill">${esc(f)}</span>`).join("")}</td></tr>`).join("");
-  const moreBtn = document.getElementById("moreBtn");
-  if (C.holdings.length > 25) {
-    moreBtn.hidden = false;
-    moreBtn.textContent = `Afficher les ${C.holdings.length} positions`;
-    moreBtn.onclick = () => { document.getElementById("holdings").classList.toggle("all");
-      moreBtn.textContent = document.getElementById("holdings").classList.contains("all") ? "Réduire" : `Afficher les ${C.holdings.length} positions`; };
-  }
-
-  const maxS = Math.max(...D.ranking.map(r => Math.abs(r.score || 0)), 1e-9);
-  document.getElementById("ranking").innerHTML =
-    `<tr><th class="n">#</th><th>Gestionnaire</th><th class="n">Score</th><th style="width:30%"></th><th class="n">Dernier trimestre</th></tr>` +
-    D.ranking.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${esc(r.name)}${i < D.config.top_funds ? " <span class='pill'>retenu</span>" : ""}</td>
-      <td class="n ${sign(r.score)}">${pct(r.score)}</td>
-      <td><div class="bar" style="width:${Math.abs(r.score) / maxS * 100}%;${r.score < 0 ? "background:var(--series-2)" : ""}"></div></td>
-      <td class="n ${sign(r.last_period_excess)}">${pct(r.last_period_excess)}</td></tr>`).join("");
-
-  const lab = {score: "score", equal: "égal", long: "long", long_short: "long-short"};
-  document.getElementById("variants").innerHTML =
-    `<tr><th>Historique</th><th>Fonds</th><th>Poids</th><th>Côté</th><th class="n">Rend./an</th><th class="n">Repli max</th><th class="n">Sharpe</th></tr>` +
-    D.variants.map(v => `<tr><td>${v.lookback} trim.</td><td>${v.top_funds}</td><td>${lab[v.weighting]}</td><td>${lab[v.side]}</td>
-      <td class="n">${pct(v.annual_return)}</td><td class="n">${pct(v.max_drawdown)}</td><td class="n">${num(v.sharpe)}</td></tr>`).join("");
-  document.getElementById("controls").innerHTML =
-    `<tr><th>Portefeuille</th><th class="n">Rend./an</th><th class="n">Repli max</th></tr>` +
-    D.controls.map(c => `<tr><td>${esc(c.name)}${c.p05 != null ? `<div class="muted">90 % des tirages entre ${pct(c.p05)} et ${pct(c.p95)}</div>` : ""}</td>
-      <td class="n">${pct(c.annual_return)}</td><td class="n">${pct(c.max_drawdown)}</td></tr>`).join("");
-  document.getElementById("fees").innerHTML =
-    `<tr><th>Frais</th><th class="n">Long</th><th class="n">Long-short</th></tr>` +
-    D.fees.map(f => `<tr><td>${f.bps} pb</td><td class="n">${pct(f.long)}</td><td class="n">${pct(f.long_short)}</td></tr>`).join("");
-  const sl = {jusqu_a_2021: "Jusqu'à fin 2021", depuis_2022: "Depuis 2022", "8_derniers_trimestres": "8 derniers trimestres", "16_derniers_trimestres": "16 derniers trimestres"};
-  document.getElementById("subp").innerHTML =
-    `<tr><th>Période</th><th class="n">Stratégie</th><th class="n">SPY</th></tr>` +
-    Object.entries(D.subperiods).map(([k, v]) => `<tr><td>${sl[k] || k}</td><td class="n ${sign(v.strategy - v.spy)}">${pct(v.strategy)}</td><td class="n">${pct(v.spy)}</td></tr>`).join("");
-
-  document.getElementById("log").innerHTML = D.rebalances.map(r =>
-    `<details><summary><b>${frDate(r.date)}</b> — ${r.funds.map(f => esc(f.name)).join(", ")}
-      <span class="muted">· ${r.n_stocks} titres · rotation ${pct(r.turnover, 0)}</span></summary>
-      <table><tr><th>Gestionnaire</th><th class="n">Score</th><th class="n">Poids</th></tr>
-      ${r.funds.map(f => `<tr><td>${esc(f.name)}</td><td class="n">${pct(f.score)}</td><td class="n">${pct(f.weight)}</td></tr>`).join("")}</table></details>`).join("");
-
+  // positions
+  const P = D.positions;
+  document.getElementById("posnote").textContent =
+    `Les ${D.top_holdings} premières positions du dernier 13F de chaque gestionnaire, depuis leur achat simulé. Le poids actuel dérive avec les cours jusqu'au prochain dépôt.`;
+  document.getElementById("positions").innerHTML = funds.filter(f => P[f]).map(f => { const p = P[f];
+    return `<details><summary>${key(f)}<b>${esc(label[f])}</b> <span class="note">· achat simulé le ${frDate(p.bought)} · depuis : <span class="${sign(p.since)}">${pct(p.since)}</span></span></summary>
+      <table><tr><th>Titre</th><th style="text-align:left">Nom</th><th>Poids à l'achat</th><th>Poids actuel</th><th>Depuis l'achat</th></tr>
+      ${p.rows.map(r => `<tr><td><b>${esc(r.code)}</b></td><td>${esc(r.name)}</td><td>${pct(r.weight)}</td><td>${pct(r.now)}</td><td class="${sign(r.ret)}">${pct(r.ret)}</td></tr>`).join("")}
+      </table></details>`; }).join("");
   document.getElementById("foot").textContent = `Mis à jour le ${D.generated_at} (heure de New York).`;
 }
 
-function charts(D) {
-  const s = D.series;
-  const grid = css("--grid"), txt = css("--text-secondary");
-  Chart.defaults.color = txt; Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
-  const mkBase = () => ({
-    responsive: true, maintainAspectRatio: false, animation: false,
-    interaction: {mode: "index", intersect: false},
-    plugins: {legend: {position: "top", align: "start", labels: {boxWidth: 14, boxHeight: 2}},
-      tooltip: {callbacks: {}}},
-    scales: {x: {type: "category", grid: {display: false}, ticks: {maxTicksLimit: 9, autoSkip: true,
-      callback(v) { return this.getLabelForValue(v).slice(0, 7); }}},
-      y: {grid: {color: grid}, border: {display: false}}},
-    elements: {point: {radius: 0, hoverRadius: 4}, line: {borderWidth: 2, tension: 0}},
+function makeChart(canvasId, legendId, D, ids, from, scale) {
+  const labels = D.dates.slice(from);
+  const sets = ids.map(id => {
+    const arr = D.series[id];
+    let i0 = from; while (i0 < arr.length && arr[i0] == null) i0++;
+    const base = arr[i0];
+    const data = arr.slice(from).map((v, k) => v == null || from + k < i0 ? null : v / base);
+    const [c, dash] = styleOf(id);
+    const isBench = id === "SPY" || id === "QQQ";
+    const color = css(c);
+    return {label: D.series_meta.find(m => m.id === id).label, id, data, borderColor: color, backgroundColor: color, bc0: color,
+      borderDash: dash, borderWidth: isBench ? 1.75 : 2, pointRadius: 0, pointHoverRadius: 4, tension: 0, spanGaps: false};
   });
-  const nav = new Chart(document.getElementById("navChart"), {type: "line",
-    data: {labels: s.dates, datasets: [
-      {label: "Stratégie (long)", data: s.nav, borderColor: css("--series-1"), backgroundColor: css("--series-1")},
-      {label: "SPY", data: s.spy, borderColor: css("--series-2"), backgroundColor: css("--series-2")},
-      {label: "Long-short", data: D.series_long_short, borderColor: css("--series-3"), backgroundColor: css("--series-3"), hidden: true}]},
-    options: mkBase()});
-  nav.options.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label} : ${num(c.parsed.y)} $`;
-  nav.update();
-  const dd = new Chart(document.getElementById("ddChart"), {type: "line",
-    data: {labels: s.dates, datasets: [
-      {label: "Stratégie", data: s.dd, borderColor: css("--series-1"), backgroundColor: css("--series-1")},
-      {label: "SPY", data: s.dd_spy, borderColor: css("--series-2"), backgroundColor: css("--series-2")}]},
-    options: mkBase()});
-  dd.options.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label} : ${pct(c.parsed.y)}`;
-  dd.options.scales.y.ticks = {callback: v => pct(v, 0)};
-  dd.update();
-
-  const ranges = [["1A", 252], ["3A", 756], ["5A", 1260], ["Tout", 0]];
-  const rbox = document.getElementById("range");
-  rbox.innerHTML = ranges.map(([l, n], i) => `<button data-n="${n}" class="${i === 3 ? "on" : ""}">${l}</button>`).join("");
-  rbox.onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    rbox.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    const n = +b.dataset.n, from = n ? Math.max(0, s.dates.length - n) : 0;
-    const rebase = (arr) => { const v0 = arr[from]; return arr.map((v, i) => i < from || v == null ? null : v / v0); };
-    nav.data.labels = s.dates.slice(from);
-    nav.data.datasets[0].data = rebase(s.nav).slice(from);
-    nav.data.datasets[1].data = rebase(s.spy).slice(from);
-    nav.data.datasets[2].data = rebase(D.series_long_short).slice(from);
-    nav.update();
-  };
-  const sbox = document.getElementById("scale");
-  sbox.onclick = e => {
-    const b = e.target.closest("button"); if (!b) return;
-    sbox.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
-    nav.options.scales.y.type = b.dataset.v; nav.update();
-  };
-
-  const P = D.periods;
-  new Chart(document.getElementById("perChart"), {type: "bar",
-    data: {labels: P.map(p => p.start.slice(0, 7)), datasets: [
-      {label: "Stratégie", data: P.map(p => p.strategy), backgroundColor: css("--series-1"), borderRadius: 4, borderSkipped: "start"},
-      {label: "SPY", data: P.map(p => p.spy), backgroundColor: css("--series-2"), borderRadius: 4, borderSkipped: "start"}]},
+  const chart = new Chart(document.getElementById(canvasId), {type: "line", data: {labels, datasets: sets},
     options: {responsive: true, maintainAspectRatio: false, animation: false,
       interaction: {mode: "index", intersect: false},
-      plugins: {legend: {position: "top", align: "start", labels: {boxWidth: 12}},
-        tooltip: {callbacks: {title: i => `Du ${P[i[0].dataIndex].start} au ${P[i[0].dataIndex].end}`,
-          label: c => ` ${c.dataset.label} : ${pct(c.parsed.y)}`}}},
-      datasets: {bar: {categoryPercentage: 0.8, barPercentage: 0.9}},
-      scales: {x: {grid: {display: false}, ticks: {maxTicksLimit: 12}},
-        y: {grid: {color: grid}, border: {display: false}, ticks: {callback: v => pct(v, 0)}}}}});
+      plugins: {legend: {display: false},
+        tooltip: {itemSort: (a, b) => (b.parsed.y ?? -1) - (a.parsed.y ?? -1),
+          callbacks: {title: i => frDate(i[0].label), label: c => ` ${c.dataset.label} : ${pct(c.parsed.y - 1, 1)}`}}},
+      scales: {x: {grid: {display: false}, border: {color: css("--axis")},
+                 ticks: {maxTicksLimit: 10, autoSkip: true, color: css("--ink-2"), maxRotation: 0,
+                   callback(v) { return this.getLabelForValue(v).slice(0, 7); }}},
+               y: {type: scale, grid: {color: css("--grid")}, border: {display: false},
+                 ticks: {color: css("--ink-2"), callback: v => pct(v - 1, 0)},
+                 title: {display: true, text: "Rendement cumulé", color: css("--ink-2")}}}}});
+  charts[canvasId] = chart;
+
+  // legend: click to hide/show, hover to highlight
+  const box = document.getElementById(legendId);
+  box.innerHTML = sets.map((s, i) => `<button data-i="${i}" title="Cliquer pour masquer ou afficher">
+      <svg width="22" height="8"><line x1="0" y1="4" x2="22" y2="4" stroke="${s.bc0}" stroke-width="2.5" stroke-dasharray="${s.borderDash.join(" ")}"/></svg>${esc(s.label)}</button>`).join("");
+  box.querySelectorAll("button").forEach(b => {
+    const i = +b.dataset.i;
+    b.onclick = () => { const vis = chart.isDatasetVisible(i); chart.setDatasetVisibility(i, !vis); b.classList.toggle("off", vis); chart.update(); };
+    b.onmouseenter = () => { chart.data.datasets.forEach((d, j) => { d.borderColor = j === i ? d.bc0 : d.bc0 + "30"; }); chart.update("none"); };
+    b.onmouseleave = () => { chart.data.datasets.forEach(d => { d.borderColor = d.bc0; }); chart.update("none"); };
+  });
 }
+
+document.querySelectorAll(".seg").forEach(seg => seg.onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  const ch = charts[seg.dataset.chart]; ch.options.scales.y.type = b.dataset.v; ch.update();
+});
 </script>
 </body>
 </html>

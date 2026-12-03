@@ -282,7 +282,7 @@ def active_codes() -> list[str]:
     recent = sorted(books["quarter_end"].unique())[-9:]
     cus = set(books[books["quarter_end"].isin(recent) & (books["rank"] <= 25)]["cusip"])
     cmap = pd.read_csv(CODE_MAP, dtype=str)
-    return sorted(set(cmap[cmap["cusip"].isin(cus)]["code"].dropna()) | {BENCH})
+    return sorted(set(cmap[cmap["cusip"].isin(cus)]["code"].dropna()) | {BENCH, "QQQ"})
 
 
 def fetch_recent_yahoo(codes: list[str], days: int = 10) -> pd.DataFrame:

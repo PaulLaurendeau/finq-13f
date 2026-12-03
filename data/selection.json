@@ -1,0 +1,18 @@
+{
+  "top_holdings": 10,
+  "funds": [
+    {"id": "madison-avenue", "label": "Madison Avenue"},
+    {"id": "elliott-management", "label": "Elliott"},
+    {"id": "whale-rock", "label": "Whale Rock"},
+    {"id": "duan-yongping", "label": "Duan Yongping"},
+    {"id": "duquesne-family-office", "label": "Druckenmiller"},
+    {"id": "sachem-head", "label": "Sachem Head"},
+    {"id": "renaissance-technologies", "label": "Renaissance"},
+    {"id": "donald-smith", "label": "Donald Smith"},
+    {"id": "fundsmith", "label": "Fundsmith"}
+  ],
+  "benchmarks": [
+    {"code": "SPY", "label": "S&P 500 (SPY)"},
+    {"code": "QQQ", "label": "Nasdaq-100 (QQQ)"}
+  ]
+}
