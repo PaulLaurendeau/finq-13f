@@ -30,11 +30,9 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 00404A109,ACHC,ACHC,isin,True,16,16,ACADIA HEALTHCARE COMPANY IN,Acadia Healthcare Company Inc
 004498101,ACIW,ACIW,isin,True,12,12,ACI WORLDWIDE INC,ACI Worldwide Inc
 00507K103,ACT,ACT,symbol,False,0,2,Actavis Inc,Enact Holdings Inc
-00507K103,ACTXXXX,,none,False,0,2,ACTAVIS INC,
 00507V109,ATVI,ATVI,isin,True,41,43,ACTIVISION BLIZZARD INC,Activision Blizzard Inc
 00508X203,ATU,ATU,symbol,True,16,16,Actuant Corporation,Actuant Corporation
 00508X203,EPAC,EPAC,symbol,False,2,2,Actuant Corporation,Enerpac Tool Group Corp
-00508X203,EPACXXXX,,none,False,0,2,Actuant Corporation,
 00508Y102,AYI,AYI,isin,True,6,6,ACUITY INC,Acuity Inc.
 00650F109,ADPT,ADPT,isin,True,30,30,ADAPTIVE BIOTECHNOLOGIES COR,Adaptive Biotechnologies Corp
 00724F101,ADBE,ADBE,isin,True,54,54,ADOBE INC,Adobe Inc.
@@ -70,7 +68,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 013817101,AA,AA,symbol,True,12,12,Alcoa Inc.,Alcoa Corp
 013872106,AA,AA,isin,True,39,39,Alcoa Corp,Alcoa Corp
 014339105,ALDR,ALDR,isin,True,0,2,Alder Biopharmaceuticals Inc,Alder BioPharmaceuticals Inc
-01449J204,ALRPRB,,none,False,0,12,ALERE INC,
 014752109,ALX,ALX,isin,True,2,2,ALEXANDERS INC,Alexanders Inc
 015271109,ARE,ARE,isin,True,4,4,ALEXANDRIA REAL ESTATE EQ IN,Alexandria Real Estate Equities Inc
 015351109,ALXN,ALXN,isin,True,32,34,Alexion Pharmaceuticals Incorporated,Alexion Pharmaceuticals Inc
@@ -102,7 +99,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 02208R106,AIMC,AIMC,isin,True,1,2,ALTRA INDL MOTION CORP,Altra Industrial Motion Corp
 02209S103,MO,MO,isin,True,54,54,ALTRIA GROUP INC,Altria Group
 02217A102,AMPS,AMPS,isin,True,8,8,ALTUS POWER INC,Altus Power Inc
-02217A110,AMPSWS,,none,False,0,5,ALTUS POWER INC,
 023135106,AMZN,AMZN,isin,True,54,54,AMAZON COM INC,Amazon.com Inc
 023139884,AMBC,AMBC,isin,True,11,11,AMBAC FINL GROUP INC,Ambac Financial Group Inc
 02314M108,AYA,AYA,symbol,False,6,6,AMAYA INC,Aya Gold & Silver Inc. Common Shares
@@ -121,13 +117,10 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 025676206,AEL,AEL,isin,True,13,15,AMERICAN EQTY INVT LIFE HLD,American Equity Investment Life Holding Co
 025816109,AXP,AXP,isin,True,54,54,AMERICAN EXPRESS CO,American Express Company
 02589Y100,AFCO,AFCO,symbol,True,2,2,AMERICAN FARMLAND CO,American Farmland Company
-026874156,AIGWS,,none,False,0,16,AMERICAN INTL GROUP INC,
 026874784,AIG,AIG,isin,True,54,54,AMERICAN INTL GROUP INC,American International Group Inc
 02772A109,ANAT,ANAT,isin,True,2,3,American National Group Inc - US,American National Insurance Company
 02916P103,ARII,ARII,isin,True,22,23,AMERICAN RAILCAR INDS INC,American Railcar Industries Inc
 03027X100,AMT,AMT,isin,True,54,54,AMERICAN TOWER CORP NEW,American Tower Corp
-03027X308,AMTPRA,,none,False,0,9,AMERICAN TOWER CORP NEW,
-03027X407,AMTPRB,,none,False,0,13,AMERICAN TOWER CORP NEW,
 030420103,AWK,AWK,isin,True,2,2,AMERICAN WTR WKS CO INC NEW,American Water Works
 03064D108,COLD,COLD,isin,True,29,29,AMERICOLD REALTY TRUST INC,Americold Realty Trust
 03073E105,ABC,COR,isin,True,26,26,AMERISOURCEBERGEN CORP,Cencora Inc.
@@ -161,7 +154,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 03765N108,APIC,APIC,symbol,True,2,2,APIGEE CORP,APIGEE CORP
 03768E105,APO,APO,symbol,True,10,10,APOLLO GLOBAL MGMT INC,Apollo Global Management LLC Class A
 03769M106,APO,APO,isin,True,15,15,APOLLO GLOBAL MGMT INC,Apollo Global Management LLC Class A
-03769M304,APOPRA,,none,False,0,4,APOLLO GLOBAL MGMT INC,
 03770N101,APGE,APGE,isin,True,1,2,APOGEE THERAPEUTICS INC,"Apogee Therapeutics, Inc. Common Stock"
 037833100,AAPL,AAPL,isin,True,54,54,APPLE INC,Apple Inc.
 03783C100,APPF,APPF,isin,True,15,15,APPFOLIO INC,Appfolio Inc
@@ -175,7 +167,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 03945R102,ACHR,ACHR,isin,True,7,7,Archer Aviation Inc,Archer Aviation Inc
 039483102,ADM,ADM,isin,True,45,45,Archer-Daniels-Midland Co - US,Archer-Daniels-Midland Company
 039653100,ACA,ACA,symbol,False,31,32,ARCOSA INC,
-03965L100,L100PS,,none,False,0,2,ARCONIC INC,
 03966V107,ARNC,ARNC,isin,True,13,13,ARCONIC CORPORATION,Arconic Corporation
 03990B101,ARES,ARES,isin,True,10,10,ARES MANAGEMENT CORPORATION,Ares Management LP
 04010E109,AGX,AGX,isin,True,4,4,ARGAN INC,Argan Inc
@@ -188,7 +179,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 04269E107,ARQL,ARQL,isin,True,0,2,Arqule Inc,ArQule Inc
 04269X105,ARRY,ARRY,symbol,True,0,2,Array Biopharma Inc,Array Technologies Inc
 04270V106,ARRS,ARRS,symbol,True,5,5,ARRIS GROUP INC NEW,ARRIS International Limited
-04270V106,ARRSXXXX,,none,False,0,2,ARRIS GROUP INC NEW,
 042735100,ARW,ARW,isin,True,2,2,ARROW ELECTRS INC,Arrow Electronics Inc
 043176106,ARUN,ARUN,symbol,True,5,5,ARUBA NETWORKS INC,Aruba Networks Inc
 043436104,ABG,ABG,isin,True,37,37,ASBURY AUTOMOTIVE GROUP INC,Asbury Automotive Group Inc
@@ -246,8 +236,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 05961W105,BMA,BMA,isin,True,41,41,Banco Macro Sa,Banco Macro SA B ADR
 05990K106,BANC,BANC,isin,True,3,3,BANC OF CALIFORNIA INC,"Banc of California, Inc."
 060505104,BAC,BAC,isin,True,54,54,BANK OF AMER CORP,Bank of America Corp
-060505146,BACWSA,,none,False,0,19,BANK AMER CORP,
-060505153,BACWSB,,none,False,0,10,BANK AMER CORP,
 064058100,BK,BNY,isin,True,42,42,BANK NEW YORK MELLON CORP,The Bank of New York Mellon Corporation
 064149107,BNS,BNS,isin,True,2,2,BANK N S HALIFAX,Bank of Nova Scotia
 06417N103,OZK,OZK,isin,True,13,13,BANK OZK,Bank Ozk
@@ -298,7 +286,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 09215C105,BKI,BKI,isin,True,18,19,BLACK KNIGHT INC,Black Knight Inc
 09239B109,BL,BL,isin,True,7,7,BLACKLINE INC,Blackline Inc
 09247X101,BLK,BLK,symbol,True,37,37,BLACKROCK INC,BlackRock Inc
-09247X101,BLKXXXX,,none,False,0,2,BLACKROCK INC,
 09257W100,BXMT,BXMT,isin,True,26,26,BLACKSTONE MTG TR INC,Blackstone Mortgage Trust Inc
 09260D107,BX,BX,isin,True,29,29,BLACKSTONE INC,Blackstone Group Inc
 092667104,SRTA,SRTA,isin,True,3,3,STRATA CRITICAL MEDICAL INC,"Strata Critical Medical, Inc."
@@ -333,7 +320,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 10948W103,BSIG,AAMI,isin,True,22,22,BRIGHTSPHERE INVT GROUP INC,Acadian Asset Management Inc
 109696104,BCO,BCO,isin,True,21,21,BRINKS CO,Brinks Company
 110122108,BMY,BMY,isin,True,46,46,Bristol-Myers Squibb Co - US,Bristol-Myers Squibb Company
-110122157,BMYRT,,none,False,0,6,BRISTOL-MYERS SQUIBB CO,
 110448107,BTI,BTI,isin,True,12,12,BRITISH AMERN TOB PLC,British American Tobacco p.l.c.
 111320107,BRCM,BRCM,symbol,True,10,12,BROADCOM CORP,Broadcom Corp
 11135F101,AVGO,AVGO,isin,True,34,34,BROADCOM INC,Broadcom Inc
@@ -363,7 +349,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 12504L109,CBG,CBRE,isin,True,19,19,CBRE GROUP INC,CBRE Group Inc Class A
 12504L109,CBRE,CBRE,isin,True,35,35,CBRE GROUP INC,CBRE Group Inc Class A
 12508E101,CDK,CDK,isin,True,21,21,CDK GBL.,CDK Global Holdings LLC
-12510J114,CBAHWS,,none,False,0,4,CBRE ACQUISITION HLDGS INC,
 12510Q100,CCC,CCC,isin,True,5,5,CCC INTELLIGENT SOLUTIONS HL,CCC Intelligent Solutions Holdings Inc.
 12510Q100,CCCS,CCC,isin,True,17,17,CCC INTELLIGENT SOLUTIONS HL,CCC Intelligent Solutions Holdings Inc.
 12514G108,CDW,CDW,isin,True,25,25,Cdw Corp,CDW Corp
@@ -402,7 +387,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 127190304,CACI,CACI,isin,True,3,3,CACI INTL INC,CACI International Inc
 127387108,CDNS,CDNS,isin,True,43,43,CADENCE DESIGN SYSTEM INC,Cadence Design Systems Inc
 127686103,CZR,CZR,symbol,True,29,29,CAESARS ENTERTAINMENT CORP,Caesars Entertainment Corporation
-127686103,CZRXXXX,,none,False,0,2,CAESARS ENTMT CORP,
 12768T103,CACQ,CACQ,symbol,True,14,16,Caesars Acquisition Co,Caesars Acquisition Company
 12769G100,CZR,CZR,isin,True,16,16,"Caesars Entertainment, Inc.",Caesars Entertainment Corporation
 128030202,CALM,CALM,isin,True,2,2,CAL MAINE FOODS INC,Cal-Maine Foods Inc
@@ -422,7 +406,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 136375102,CNI,CNI,isin,True,54,54,CANADIAN NATL RY CO,Canadian National Railway Company
 136385101,CNQ,CNQ,isin,True,50,50,CANADIAN NAT RES LTD MED TER,Canadian Natural Resources Ltd
 13645T100,CP,CP,symbol,True,40,40,CANADIAN PAC RY LTD,Canadian Pacific Kansas City Limited
-13645T100,CPXXXX,,none,False,0,2,CANADIAN PAC RY LTD,
 13646K108,CP,CP,isin,True,14,14,CANADIAN PACIFIC KANSAS CITY,Canadian Pacific Kansas City Limited
 13765N107,CNNE,CNNE,isin,True,2,2,CANNAE HLDGS INC,Cannae Holdings Inc
 13781Y103,CANO,CANO,isin,True,7,7,CANO HEALTH INC,Cano Health Inc
@@ -448,7 +431,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 149123101,CAT,CAT,isin,True,54,54,CATERPILLAR INC,Caterpillar Inc
 150870103,CE,CE,isin,True,6,6,CELANESE CORP DEL,Celanese Corporation
 15101Q108,CLS,CLS,symbol,True,2,2,CELESTICA INC,Celestica Inc.
-15101Q108,CLSXXXX,,none,False,0,2,CELESTICA INC,
 15101Q207,CLS,CLS,isin,True,10,10,CELESTICA INC,Celestica Inc.
 151020104,CELG,CELG,isin,True,26,27,Celgene Corporation,Celgene Corporation
 15118V207,CELH,CELH,isin,True,2,2,Celsius Hldgs Inc,Celsius Holdings Inc
@@ -462,7 +444,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 156504300,CCS,CCS,isin,True,18,18,CENTURY COMMUNITIES INC,Century Communities Inc
 156700106,CTL,CTL,symbol,False,22,22,CenturyLink Inc,Lumen Technologies Inc
 156700106,LUMN,LUMN,symbol,False,2,2,CenturyLink Inc,"Lumen Technologies, Inc."
-156700106,LUMNXXXX,,none,False,0,2,Lumen Technologies,
 15675D103,CBRS,CBRS,isin,True,2,2,CEREBRAS SYSTEMS INC,Cerebras Systems Inc. Class A Common Stock
 15677J108,CDAY,CDAY,isin,True,16,16,CERIDIAN HCM HLDG INC,Ceridian HCM Holding Inc
 15677J108,DAY,DAY,isin,True,6,8,DAYFORCE INC,Dayforce Inc.
@@ -498,7 +479,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 16965P103,IMOS,IMOS,symbol,True,4,4,CHIPMOS TECHNOLOGIES INC,ChipMOS Technologies Inc
 169905106,CHH,CHH,isin,True,50,50,CHOICE HOTELS INTL INC,Choice Hotels International Inc
 171232101,CB,CB,symbol,True,6,6,CHUBB CORP,Chubb Ltd
-171232101,CBXXXX,,none,False,0,2,CHUBB CORP,
 171340102,CHD,CHD,isin,True,24,24,CHURCH & DWIGHT CO INC,Church & Dwight Company Inc
 17143G106,CCX,CCX,symbol,False,2,2,CHURCHILL CAP CORP II,Skillsoft Corp.
 171484108,CHDN,CHDN,isin,True,19,19,CHURCHILL DOWNS INC,Churchill Downs Incorporated
@@ -511,7 +491,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 172755100,CRUS,CRUS,isin,True,21,21,CIRRUS LOGIC INC,Cirrus Logic Inc
 17275R102,CSCO,CSCO,isin,True,54,54,CISCO SYS INC,Cisco Systems Inc
 172908105,CTAS,CTAS,isin,True,5,5,CINTAS CORP,Cintas Corporation
-172967226,CWSA,,none,False,0,11,CITIGROUP INC,
 172967424,C,C,isin,True,54,54,CITIGROUP INC,Citigroup Inc.
 174610105,CFG,CFG,isin,True,22,22,Citizens Financial Group,"Citizens Financial Group, Inc."
 177376100,CTXS,CTXS,isin,True,37,39,CITRIX SYS INC,Citrix Systems Inc
@@ -561,12 +540,9 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 20030N101,CMCSA,CMCSA,isin,True,54,54,COMCAST CORP NEW,Comcast Corp
 200340107,CMA,CMA,isin,True,36,38,Comerica Inc - US,Comerica Incorporated
 201723103,CMC,CMC,isin,True,10,10,COMMERCIAL METALS CO,Commercial Metals Company
-203233408,CWHPRD,,none,False,0,2,COMMONWEALTH REIT,
 20337X109,COMM,VISN,isin,True,23,23,COMMSCOPE HLDG CO INC,"Vistance Networks, Inc."
-20341J104,CSAL,,none,False,0,2,COMMUNICATIONS SALES&LEAS IN,
 203668108,CYH,CYH,isin,True,33,33,COMMUNITY HEALTH SYS INC NEW,Community Health Systems Inc
 204166102,CVLT,CVLT,isin,True,42,42,COMMVAULT SYS INC,CommVault Systems Inc
-20441W203,ABV,,none,False,0,3,COMPANHIA DE BEBIDAS DAS AME,
 20459V105,GPGI,GPGI,isin,True,3,3,GPGI INC,"GPGI, Inc."
 20464U100,COMP,COMP,isin,True,19,19,COMPASS INC,Compass Inc
 204833107,CPUH,CPUH,isin,True,2,2,COMPUTE HEALTH ACQUISITIN CO,Compute Health Acquisition Corp
@@ -625,10 +601,7 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 227046109,CROX,CROX,isin,True,4,4,CROCS INC,Crocs Inc
 22788C105,CRWD,CRWD,isin,True,30,30,CROWDSTRIKE HLDGS INC,Crowdstrike Holdings Inc
 228227104,CCI,CCI,symbol,True,7,7,CROWN CASTLE INTL CORP,Crown Castle
-228227500,CCIPRA,,none,False,0,5,CROWN CASTLE INTL CORP,
 22822V101,CCI,CCI,isin,True,47,47,CROWN CASTLE INC,Crown Castle
-22822V200,CCIPRA,,none,False,0,7,CROWN CASTLE INTERNATIONAL CORP,
-22822V309,CCIPRA,,none,False,0,5,CROWN CASTLE INTERNATIONAL CORP,
 228368106,CCK,CCK,isin,True,41,41,Crown Holdings Inc.,Crown Holdings Inc
 22943F100,CTRP,CTRP,symbol,False,22,22,CTRIP COM INTL LTD,Trip.com Group Limited
 229669106,CUB,CUB_old,isin,True,3,4,CUBIC CORP,Lionheart Holdings Class A Ordinary Shares
@@ -696,7 +669,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 25470F104,DISCA,DISCA,isin,True,3,5,DISCOVERY INC,Discovery Inc
 25470F302,DISCK,DISCK,isin,True,35,37,Discovery Inc - C,Discovery Inc
 25470M109,DISH,DISH,isin,True,34,34,DISH NETWORK CORPORATION,DISH Network Corporation
-25490A309,A309PS,,none,False,0,2,DIRECTV,
 25490A309,DTV,DTV,symbol,False,0,9,DIRECTV,DTE Energy Co
 256163106,DOCU,DOCU,isin,True,25,25,Docusign Inc,DocuSign Inc
 256677105,DG,DG,isin,True,54,54,DOLLAR GEN CORP,Dollar General Corporation
@@ -712,7 +684,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 26078J100,DWDP,DWDP,isin,True,7,8,DOWDUPONT INC,DowDuPont Inc
 26138E109,DPS,DPS,isin,True,20,22,DR PEPPER SNAPPLE GROUP INC,Dr Pepper Snapple Group Inc
 26142R104,DKNG,DKNG,symbol,True,8,8,DraftKings Inc,DraftKings Inc
-26142R104,DKNGXXXX,,none,False,0,2,DraftKings Inc,
 26142V105,DKNG,DKNG,isin,True,16,16,DRAFTKINGS INC NEW,DraftKings Inc
 26153C103,DWA,DWA,symbol,True,7,7,DreamWorks Animation SKG Inc.,Dreamworks Animation Skg Inc
 261608103,DRC,DRC,isin,True,4,4,DRESSER-RAND GROUP INC,Dresser-Rand Group Inc
@@ -736,7 +707,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 26873Y104,ETAC,ETAC,isin,True,2,2,E MERGE TECNOLOGY ACQUISITI,E.Merge Technology Acquisition Corp
 26875P101,EOG,EOG,isin,True,51,51,EOG RES INC,EOG Resources Inc
 26884L109,EQT,EQT,isin,True,51,51,EQT CORP,EQT Corporation
-26884U208,EPRPRC,,none,False,0,3,EPR PROPERTIES,
 26886C115,EQRXW,EQRXW,symbol,True,5,5,EQRX INC,EQRx Inc
 269246401,ETFC,ETFC,isin,True,29,31,E TRADE FINANCIAL CORP,E*TRADE Financial LLC
 269279402,XCO,XCO,symbol,True,16,16,EXCO RESOURCES INC,EXCO Resources Inc
@@ -773,7 +743,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 291011104,EMR,EMR,isin,True,36,36,EMERSON ELEC CO,Emerson Electric Company
 292104106,ESRT,ESRT,isin,True,52,52,EMPIRE ST RLTY TR INC,Empire State Realty Trust Inc
 292475209,ELX,ELX,symbol,True,4,4,EMULEX CORP,Emulex Corp
-29248N209,EPWRU,,none,False,0,5,EMPOWERMENT & INCLUSION CAPI,
 292505104,ECA,ECA,symbol,False,12,12,ENCANA CORP,Ovintiv Inc
 29250N105,ENB,ENB,isin,True,6,6,ENBRIDGE INC,Enbridge Inc
 29260Y109,EDR,EDR,isin,True,15,15,Endeavor Group Holdings Inc - US,Endeavor Group Holdings Inc
@@ -809,7 +778,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 29430C102,VSTS,VSTS,isin,True,2,2,VESTIS CORPORATION,Vestis Corporation
 294429105,EFX,EFX,isin,True,51,51,EQUIFAX INC,Equifax Inc
 29444U502,EQIX,EQIX,symbol,True,7,7,EQUINIX INC,Equinix Inc
-29444U502,EQIXXXXX,,none,False,0,3,EQUINIX INC,
 29444U700,EQIX,EQIX,isin,True,47,47,EQUINIX INC,Equinix Inc
 29446M102,EQNR,EQNR,isin,True,34,34,EQUINOR ASA,Equinor ASA ADR
 29446Y502,EQX,EQX,isin,True,22,22,EQUINOX GOLD CORP,Equinox Gold Corp
@@ -840,7 +808,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 30226D106,EXTR,EXTR,isin,True,3,3,EXTREME NETWORKS INC,Extreme Networks Inc
 30227M303,XOG,XOG,isin,True,2,4,Extraction Oil & Gas Inc,Extraction Oil & Gas Inc
 30231G102,XOM,XOM,symbol,False,53,53,EXXON MOBIL CORP,ExxonMobil Holdings Corporation
-30231G102,XOMXXXX,,none,False,0,2,EXXON MOBIL CORP,
 30233Q108,XOM,XOM,isin,True,1,1,EXXONMOBIL HOLDINGS CORP,ExxonMobil Holdings Corporation
 302445101,FLIR,FLIR,isin,True,0,2,FLIR Systems Incorporated,FLIR Systems Inc.
 302491303,FMC,FMC,isin,True,32,32,FMC CORP,FMC Corporation
@@ -853,7 +820,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 303901102,FRFHF,FRFHF,isin,True,8,8,Fairfax Financial Holdings Ltd,Fairfax Financial Holdings Ltd
 307000109,FDO,FDO,symbol,True,8,10,Family Dlr Stores Inc.,Family Dollar Stores Inc
 30734W109,FPAC,FPAC,symbol,True,9,9,FAR PT ACQUISITION CORP,Far Peak Acquisition Corp
-30734W208,FPACU,,none,False,0,7,FAR PT ACQUISITION CORP,
 30744W107,FTCH,FTCHQ,isin,True,21,21,FARFETCH LTD,Farfetch Limited
 309562106,FFKT,FFKT,isin,True,1,2,Farmers Capital Bank Corporation,Farmers Capital Bank Corporation
 31188V100,FSLY,FSLY,isin,True,5,5,FASTLY INC,"Fastly, Inc. Class A Common Stock"
@@ -917,12 +883,10 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 34553D101,FSCT,FSCT,isin,True,3,4,FORESCOUT TECHNOLOGIES INC,Forescout Technologies Inc
 345605109,FCEA,FCEA,symbol,True,4,7,Forest City Realty Trust- A,Forest City Realty Trust Inc
 345838106,FRX,FRX_old,isin,True,4,5,FOREST LABS INC,Forest Laboratories Inc
-34619R201,FRXU,,none,False,0,2,FOREST ROAD ACQUISITION CORP,
 34631F102,FPS,FPS,isin,True,2,2,FORGENT POWER SOLUTIONS INC,"Forgent Power Solutions, Inc."
 349381103,FIGR,FIGR,isin,True,4,4,Figure Technology Solutio,"Figure Technology Solutions, Inc. Class A Common Stock"
 34959E109,FTNT,FTNT,isin,True,54,54,FORTINET INC,Fortinet Inc
 34959J108,FTV,FTV,isin,True,42,42,FORTIVE CORP,Fortive Corp
-34959J207,FTVPRA,,none,False,0,2,FORTIVE CORP,
 34960P101,FTAI,FTAI,symbol,False,3,3,FORTRESS TRANSPORTATION AND INFRASTRUCTURE INVESTORS LLC,FTAI Aviation Ltd.
 34964C106,FBIN,FBIN,isin,True,15,15,FORTUNE BRANDS INNOVATIONS I,Fortune Brands Innovations Inc.
 34965K107,FTRE,FTRE,isin,True,9,9,FORTREA HLDGS INC,Fortrea Holdings Inc.
@@ -973,7 +937,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 36866J105,GEMI,GEMI,isin,True,2,2,GEMINI SPACE STA INC,"Gemini Space Station, Inc. Class A Common Stock"
 369550108,GD,GD,isin,True,48,48,GENERAL DYNAMICS CORP,General Dynamics Corporation
 369604103,GE,GE,symbol,False,33,33,GENERAL ELECTRIC CO,GE Aerospace
-369604103,GEXXXX,,none,False,0,2,GENERAL ELECTRIC CO,
 369604301,GE,GE,isin,True,21,21,GE Aerospace,GE Aerospace
 370023103,GGP,GGP,symbol,True,4,4,GENERAL GROWTH PPTYS INC NEW,General Growth Properties Inc 
 370334104,GIS,GIS,isin,True,11,11,General Mills Incorporated,General Mills Inc
@@ -1003,9 +966,7 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 382550101,GT,GT,isin,True,52,52,GOODYEAR TIRE & RUBR CO,Goodyear Tire & Rubber Co
 38259P508,GOOG,GOOG,symbol,False,4,4,GOOGLE INC,Alphabet Inc Class C
 38259P508,GOOGL,GOOGL,symbol,False,7,7,GOOGLE INC,Alphabet Inc Class A
-38259P508,GOOGLXXXX,,none,False,0,2,GOOGLE INC,
 38259P706,GOOG,GOOG,symbol,False,6,6,GOOGLE INC,Alphabet Inc Class C
-38259P706,GOOGXXXX,,none,False,0,2,GOOGLE INC,
 38267D109,GSHD,GSHD,isin,True,32,32,GOOSEHEAD INS INC,Goosehead Insurance Inc
 38268T103,GPRO,GPRO,isin,True,37,37,GOPRO INC,GoPro Inc
 38388F108,GRA,GRA,isin,True,12,12,GRACE W R & CO DEL NEW,W. R. Grace & Co
@@ -1046,7 +1007,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 413086109,HAR,HAR,symbol,True,1,2,HARMAN INTL INDS INC,Harman International Industries Inc./DE/
 413875105,HRS,HRS,symbol,True,2,2,HARRIS CORP DEL,Harris Corporation
 416515104,HIG,HIG,isin,True,22,22,HARTFORD FINL SVCS GROUP INC,Hartford Financial Services Group
-416515120,HIGWS,,none,False,0,7,HARTFORD FINL SVCS GROUP INC,
 418056107,HAS,HAS,isin,True,7,7,Hasbro Inc,Hasbro Inc
 418100103,HCP,HCP,isin,True,11,11,HASHICORP INC,Hashicorp Inc
 41902R103,HTS,HTS,symbol,True,1,3,HATTERAS FINL CORP,Hatteras Financial Corp
@@ -1055,7 +1015,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 421924309,HLS,HLS,symbol,True,6,6,HEALTHSOUTH CORP,HEALTHSOUTH Corp
 421933102,HMA,HMA_old,isin,True,2,4,HEALTH MGMT ASSOC INC NEW,"Health Management Associates, Inc."
 42217K106,HCN,HCN,symbol,False,0,2,HEALTH CARE REIT INC,Welltower Inc
-42217K601,HCNPRI,,none,False,0,2,HEALTH CARE REIT INC,
 42225P501,HTA,HTA,isin,True,3,3,HEALTHCARE TR AMER INC,Healthcare Trust of America Inc
 42226K105,HR,HR,isin,True,8,8,HEALTHCARE RLTY TR,Healthcare Realty Trust Incorporated
 42226W109,HAAC,HAAC,isin,True,1,3,HEALTH ASSURN ACQUISITION CO,Health Assurance Acquisition Corp
@@ -1065,7 +1024,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 42704L104,HRI,HRI,isin,True,32,32,HERC HLDGS INC,Herc Holdings Inc
 427866108,HSY,HSY,isin,True,44,44,HERSHEY CO,Hershey Co
 42805T105,HTZ,HTZ,symbol,True,0,13,HERTZ GLOBAL HOLDINGS INC,Hertz Global Holdings Inc
-42805T105,HTZXXXX,,none,False,0,2,HERTZ GLOBAL HOLDINGS INC,
 42806J106,HTZ,HTZ_old,isin,True,17,17,Hertz Rental Car Holding Co,Hertz Global Holdings Inc
 42806J700,HTZ,HTZ,isin,True,20,20,HERTZ GLOBAL HLDGS INC,Hertz Global Holdings Inc
 42809H107,HES,HES,isin,True,48,50,Hess Corp - US,Hess Corporation
@@ -1114,7 +1072,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 44916Y106,PURR,PURR,isin,True,1,1,Hyperliquid Strategies Inc,Hyperliquid Strategies Inc Common Stock
 44919P508,IAC,IAC,symbol,True,13,13,IAC INTERACTIVECORP,IAC Inc.
 44919P508,IACI,IACI,symbol,True,0,11,IAC INTERACTIVECORP,IAC/InterActiveCorp
-44919P508,IACXXXX,,none,False,0,2,IAC INTERACTIVECORP,
 449253103,IAA,IAA,isin,True,9,9,IAA INC,IAA Inc
 44928D108,ICGE,ICGE,symbol,True,2,2,ICG GROUP INC,ICG Group Inc
 44967H101,ILG,ILG,isin,True,3,3,ILG INC,ILG Inc
@@ -1250,7 +1207,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 46612J507,JDSU,JDSU,symbol,True,0,2,JDS UNIPHASE CORP,JDS Uniphase Corp
 46625H100,JPM,JPM,isin,True,54,54,JPMORGAN CHASE & CO,JPMorgan Chase & Co
 466313103,JBL,JBL,isin,True,7,7,JABIL INC,Jabil Inc.
-46634E114,JPMWS,,none,False,0,10,JPMORGAN CHASE & CO,
 466367109,JACK,JACK,isin,True,24,24,JACK IN THE BOX INC,Jack in the Box Inc.
 469814107,J,J,symbol,True,12,12,JACOBS ENGR GROUP INC,Jacobs Solutions Inc.
 469814107,JEC,JEC,isin,True,7,8,JACOBS ENGR GROUP INC,Jacobs Engineering Group Inc
@@ -1303,8 +1259,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 494368103,KMB,KMB,isin,True,17,17,KIMBERLY CLARK CORP,Kimberly-Clark Corporation
 49436K106,TGR,TGR,symbol,True,2,4,KIMBELL TIGER ACQUISITION CO,Kimbell Tiger Acquisition Corp
 49456B101,KMI,KMI,isin,True,49,49,Kinder Morgan Inc Del,Kinder Morgan Inc
-49456B119,KMIWS,,none,False,0,3,KINDER MORGAN INC DEL,
-49456B200,KMIPRA,,none,False,0,2,KINDER MORGAN INC/DE,
 494577109,KIN,KIN,isin,True,7,7,KINDRED BIOSCIENCES INC,Kindred Biosciences Inc
 49639K101,KC,KC,isin,True,2,2,Kingsoft Cloud Holdings-adr,Kingsoft Cloud Holdings Ltd
 496902404,KGC,KGC,isin,True,54,54,KINROSS GOLD CORP,Kinross Gold Corporation
@@ -1335,7 +1289,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 502431109,LHX,LHX,isin,True,25,25,L3HARRIS TECHNOLOGIES INC,L3Harris Technologies Inc
 50540R409,LH,LH,symbol,False,32,32,LABORATORY CORP AMER HLDGS,Labcorp Holdings Inc.
 512807108,LRCX,LRCX,symbol,True,43,43,LAM RESEARCH CORP,Lam Research Corp
-512807108,LRCXXXXX,,none,False,0,2,LAM RESEARCH CORP,
 512807306,LRCX,LRCX,isin,True,9,9,LAM RESEARCH CORP,Lam Research Corp
 512815101,LAMR,LAMR,symbol,True,4,4,LAMAR ADVERTISING CO,Lamar Advertising Company
 512816109,LAMR,LAMR,isin,True,37,37,LAMAR ADVERTISING CO,Lamar Advertising Company
@@ -1366,11 +1319,9 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 530909100,LLYVA,LLYVA,isin,True,4,4,LIBERTY LIVE HOLDINGS INC,"Liberty Live Holdings, Inc. Series A Liberty Live Group Common Stock"
 530909308,LLYVK,LLYVK,isin,True,4,4,LIBERTY LIVE HOLDINGS INC,"Liberty Live Holdings, Inc. Series C Liberty Live Group Common Stock"
 531229102,LMCA,LMCA,symbol,True,6,6,LIBERTY MEDIA CORP DELAWARE,Liberty Media Corp
-531229300,LMCKXXXX,,none,False,0,2,LIBERTY MEDIA CORP DELAWARE,
 531229409,LSXMA,LSXMA,isin,True,1,11,LIBERTY MEDIA CORP DEL,Liberty Media Corporation Series A Liberty SiriusXM Common Stock
 531229409,LSXMAXXXX,LSXMA,isin,True,2,2,LIBERTY MEDIA CORP DEL,Liberty Media Corporation Series A Liberty SiriusXM Common Stock
 531229607,LSXMK,LSXMK,symbol,True,29,29,Liberty SiriusXM Group - C,Liberty Media Corporation Series C Liberty SiriusXM Common Stock
-531229607,LSXMKXXXX,,none,False,0,2,LIBERTY MEDIA CORP DELAWARE,
 531229722,LLYVK,LLYVK,symbol,True,10,10,LIBERTY MEDIA CORP DEL,"Liberty Live Holdings, Inc. Series C Liberty Live Group Common Stock"
 531229748,LLYVA,LLYVA,symbol,True,10,10,LIBERTY MEDIA CORP DEL,"Liberty Live Holdings, Inc. Series A Liberty Live Group Common Stock"
 531229755,FWONK,FWONK,isin,True,13,13,LIBERTY MEDIA CORP DEL,Liberty Media Corporation Series C Liberty Formula One Common Stock
@@ -1378,10 +1329,8 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 531229789,LSXMK,LSXMK,isin,True,4,5,LIBERTY MEDIA CORP DEL,Liberty Media Corporation Series C Liberty SiriusXM Common Stock
 531229813,LSXMA,LSXMA,symbol,True,4,5,LIBERTY MEDIA CORP DEL,Liberty Media Corporation Series A Liberty SiriusXM Common Stock
 531229854,FWONK,FWONK,symbol,True,27,27,LIBERTY MEDIA CORP DEL,Liberty Media Corporation Series C Liberty Formula One Common Stock
-531229854,FWONKXXXX,,none,False,0,7,LIBERTY MEDIA CORP DEL,
 531229854,LMCK,LMCK,symbol,True,2,3,Liberty Media Group - C,Liberty Media Corp
 531229870,FWONA,FWONA,symbol,True,26,26,LIBERTY MEDIA CORP DEL,Liberty Media Corporation Series A Liberty Formula One Common Stock
-531229870,FWONAXXXX,,none,False,0,2,LIBERTY MEDIA CORP DEL,
 531229870,LMCA,LMCA,symbol,True,2,3,Liberty Media Group - A,Liberty Media Corp
 531229888,BATRK,BATRK,symbol,True,27,27,Liberty Media Corp - Braves C,"Atlanta Braves Holdings, Inc. Series C Common Stock"
 53217R207,LTM,LTM,symbol,False,0,3,LIFE TIME FITNESS INC,LATAM Airlines Group S.A.
@@ -1393,7 +1342,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 532457108,LLY,LLY,isin,True,54,54,ELI LILLY & CO,Eli Lilly and Company
 533900106,LECO,LECO,isin,True,3,3,LINCOLN ELEC HLDGS INC,Lincoln Electric Holdings Inc
 534187109,LNC,LNC,isin,True,23,23,LINCOLN NATL CORP IND,Lincoln National Corporation
-534187117,LNCWS,,none,False,0,10,LINCOLN NATL CORP IND,
 535219109,LIND,LIND,isin,True,10,10,LINDBLAD EXPEDITIONS HLDGS I,Lindblad Expeditions Holdings Inc
 53566V106,LINE,LINE,isin,True,8,8,LINEAGE INC,"Lineage, Inc. Common Stock"
 535678106,LLTC,LLTC,isin,True,15,16,LINEAR TECHNOLOGY CORP,Linear Technology Corp
@@ -1408,7 +1356,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 539830109,LMT,LMT,isin,True,26,26,Lockheed Martin Corp - US,Lockheed Martin Corporation
 540424108,L,L,isin,True,11,11,Loews Corporation,Loews Corp
 54142L109,LOGM,LOGM,isin,True,15,16,LOGMEIN INC,LogMeIn Inc
-54319Q204,LGVU,,none,False,0,3,LONGVIEW ACQUISITION CORP II,
 543881106,LORL,LORL,isin,True,2,2,LORAL SPACE & COMMUNICATNS I,Loral Space & Communications Inc
 544147101,LO,LO,isin,True,4,4,LORILLARD INC,Lorillard Inc
 546347105,LPX,LPX,isin,True,9,9,LOUISIANA PAC CORP,Louisiana-Pacific Corporation
@@ -1458,7 +1405,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 570535104,MKL,MKL,isin,True,34,34,MARKEL CORP,Markel Corporation
 57060D108,MKTX,MKTX,isin,True,1,1,MARKETAXESS HLDGS INC,MarketAxess Holdings Inc
 57060U100,GDX,GDX,symbol,True,12,12,MARKET VECTORS ETF TR,VanEck Gold Miners ETF
-57060U100,GDXXXXX,,none,False,0,2,MARKET VECTORS ETF TR,
 57063L107,MKTO,MKTO,symbol,True,9,10,MARKETO INC,Marketo Inc
 570759100,MWE,MWE,symbol,True,5,5,MARKWEST ENERGY PARTNERS L P,Markwest Energy Partners LP
 57142B104,MQ,MQ,symbol,True,8,8,MARQETA INC,Marqeta Inc
@@ -1486,10 +1432,8 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 579780206,MKC,MKC,isin,True,25,25,MCCORMICK & CO NON VTG SHRS,McCormick & Company Incorporated
 580037109,MDR,MDR,isin,True,4,4,McDermott Int'l Inc,McDermott International Inc
 580135101,MCD,MCD,isin,True,54,54,MCDONALDS CORP,McDonald’s Corporation
-580645109,MHFI,,none,False,0,11,MCGRAW HILL FINL INC,
 58155Q103,MCK,MCK,isin,True,54,54,MCKESSON CORP,McKesson Corporation
 582839106,MJN,MJN,symbol,True,16,17,Mead Johnson Nutrition Co-A,Mead Johnson Nutrition CO
-583334107,4107PS,,none,False,0,2,MEADWESTVACO CORP,
 583334107,MWV,MWV,symbol,True,8,9,MEADWESTVACO CORP,MeadWestvaco Corp
 584021109,MDLA,MDLA,isin,True,4,4,MEDALLIA INC,Medallia Inc
 584045108,MDAS,MDAS,symbol,True,1,3,MEDASSETS INC,MedAssets Inc
@@ -1500,7 +1444,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 58501N101,MDVN,MDVN,symbol,True,2,2,Medivation Inc,Medivation Inc
 58502B106,MD,MD,isin,True,14,14,PEDIATRIX MEDICAL GROUP INC,"Pediatrix Medical Group, Inc."
 585055106,MDT,MDT,symbol,True,7,7,MEDTRONIC INC,Medtronic PLC
-585055106,MDTXXXX,,none,False,0,2,MEDTRONIC INC,
 58506Q109,MEDP,MEDP,isin,True,2,2,MEDPACE HLDGS INC,Medpace Holdings Inc
 58507V107,MDLN,MDLN,isin,True,4,4,MEDLINE INC,Medline Inc. Class A Common Stock
 585464100,MLCO,MLCO,isin,True,35,35,MELCO RESORTS AND ENTMNT LTD,Melco Resorts & Entertainment Ltd
@@ -1516,7 +1459,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 59156R108,MET,MET,isin,True,47,47,METLIFE INC,MetLife Inc
 592688105,MTD,MTD,isin,True,39,39,METTLER TOLEDO INTERNATIONAL,Mettler-Toledo International Inc
 59408Q106,MIK,MIK,isin,True,19,21,MICHAELS COS INC,The Michaels Companies Inc
-594793101,3101PS,,none,False,0,2,MICREL INC,
 594793101,MCRL,MCRL,symbol,True,4,5,MICREL INC,Micrel Inc
 594901100,MCRS,MCRS,symbol,True,5,5,MICROS SYSTEMS INC,MICROS Systems Inc
 594918104,MSFT,MSFT,isin,True,54,54,MICROSOFT CORP,Microsoft Corporation
@@ -1606,7 +1548,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 647581206,EDU,EDU,isin,True,18,18,NEW ORIENTAL ED & TECHNOLOGY,New Oriental Education & Technology
 64829B100,NEWR,NEWR,isin,True,34,34,NEW RELIC INC,New Relic Inc
 649445103,NYCB,NYCB,isin,True,39,39,NEW YORK CMNTY BANCORP INC,New York Community Bancorp Inc
-64944P307,NYCBPRU,,none,False,0,2,NY COMMUNITY CAP TRUST V,
 64976L109,NYRT,NYRT,isin,True,2,2,NEW YORK REIT INC,New York REIT Inc
 650111107,NYT,NYT,isin,True,24,24,NEW YORK TIMES CO MTN BE,New York Times Company
 651229106,NWL,NWL,isin,True,34,34,"Newell Brands, Inc",Newell Brands Inc
@@ -1614,14 +1555,11 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 651587107,NEU,NEU,isin,True,1,1,NEWMARKET CORP,NewMarket Corporation
 65158N102,NMRK,NMRK,isin,True,19,19,NEWMARK GROUP INC,Newmark Group Inc
 651639106,NEM,NEM,isin,True,54,54,NEWMONT CORP,Newmont Goldcorp Corp
-65248E104,NWSAXXXX,,none,False,0,2,NEWS CORP,
 65249B109,NWSA,NWSA,isin,True,52,52,NEWS CORP NEW,News Corp A
 65249B208,NWS,NWS,isin,True,53,53,NEWS CORP NEW,News Corp B
 65290E101,NXT,NXT,isin,True,15,15,NEXTPOWER INC,Nextpower Inc.
 65336K103,NXST,NXST,isin,True,49,49,NEXSTAR MEDIA GROUP INC,Nexstar Broadcasting Group Inc
 65339F101,NEE,NEE,isin,True,24,24,Nextera Energy Inc,Nextera Energy Inc
-65339F655,NEEPRV,,none,False,0,3,NEXTERA ENERGY INC,
-65339F663,NEEPRS,,none,False,0,2,NEXTERA ENERGY INC,
 65339F820,NEEPRR,NEEPRR,symbol,True,0,2,NEXTERA ENERGY INC,NextEra Energy Inc Unit
 65345M108,KIND,NXDR,isin,True,9,9,NEXTDOOR HOLDINGS INC,"Nextdoor Holdings, Inc. Class A Common Stock"
 653656108,NICE,NICE,isin,True,2,2,NICE SYS LTD,Nice Ltd ADR
@@ -1634,14 +1572,12 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 655844108,NSC,NSC,isin,True,38,38,Norfolk Southern Corp - US,Norfolk Southern Corporation
 666807102,NOC,NOC,isin,True,34,34,NORTHROP GRUMMAN CORP,Northrop Grumman Corporation
 66704R704,NRF,NRF,symbol,True,3,3,NORTHSTAR RLTY FIN CORP,NorthStar Realty Finance Corp
-66704R704,NRFXXXX,,none,False,0,2,NORTHSTAR RLTY FIN CORP,
 66704R803,NRF,NRF,symbol,True,3,5,NORTHSTAR RLTY FIN CORP,NorthStar Realty Finance Corp
 66705Y104,NSAM,NSAM,symbol,True,8,10,NORTHSTAR ASSET MGMT GROUP I,Northstar Asset Management Group Inc
 668771108,GEN,GEN,isin,True,17,17,GEN DIGITAL INC,Gen Digital Inc.
 668771108,NLOK,GEN,isin,True,12,12,NORTONLIFELOCK INC,Gen Digital Inc.
 66987E206,NG,NG,isin,True,54,54,NOVAGOLD RESOURCES INC,NovaGold Corporation
 66987V109,NVS,NVS,isin,True,20,20,NOVARTIS AG,Novartis AG ADR
-66988K102,NCQ,,none,False,0,7,NOVACOPPER INC,
 670100205,NVO,NVO,isin,True,50,50,NOVO-NORDISK A S,Novo Nordisk A/S
 67011P100,DNOW,DNOW,isin,True,45,45,DNOW INC,DNOW Inc.
 67018T105,NUS,NUS,isin,True,2,2,NU SKIN ENTERPRISES INC,Nu Skin Enterprises Inc
@@ -1689,7 +1625,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 68622D106,ORGN,ORGN,symbol,True,2,2,ORIGIN MATERIALS INC,Origin Materials Inc
 68626A207,OHPAU,OHPAU,isin,True,5,5,ORION ACQUISITION CORP,Orion Acquisition Corp Unit
 687793109,OSCR,OSCR,isin,True,19,19,OSCAR HEALTH INC,Oscar Health Inc
-68827L101,ORXXXX,,none,False,0,2,OSISKO GOLD ROYALTIES LTD,
 68902V107,OTIS,OTIS,isin,True,25,25,OTIS WORLDWIDE CORP,Otis Worldwide Corp
 690070107,OUTR,OUTR,symbol,True,2,2,OUTERWALL INC,Outerwall Inc
 69007J106,OUT,OUT,symbol,True,7,7,OUTFRONT MEDIA INC,Outfront Media Inc
@@ -1707,7 +1642,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 69329Y104,PDLI,PDLI,isin,True,4,4,PDL BIOPHARMA INC,PDL BioPharma Inc
 69331C108,PCG,PCG,isin,True,36,36,Pg&E Corp - US,PG&E Corp
 69331C140,PCGU,PCGU,isin,True,6,6,PG&E CORP,PG&E Corp
-69331C306,PCGPRX,,none,False,0,2,PG&E CORP,
 69343T107,PJT,PJT,isin,True,11,11,Pjt Partners Inc - US,PJT Partners Inc
 69344F106,PMCS,PMCS,symbol,True,1,2,PMC-SIERRA INC,PMC-Sierra Inc
 693475105,PNC,PNC,isin,True,45,45,PNC FINL SVCS GROUP INC,PNC Financial Services Group Inc
@@ -1858,7 +1792,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 750917106,RMBS,RMBS,isin,True,2,2,RAMBUS INC DEL,Rambus Inc
 751212101,RL,RL,isin,True,27,27,RALPH LAUREN CORP,Ralph Lauren Corp Class A
 752344309,GOLD,GOLD,symbol,False,2,2,RANDGOLD RES LTD,"Gold.com, Inc."
-752344309,GOLDZZZZ,,none,False,0,2,RANDGOLD RES LTD,
 75281A109,RRC,RRC,isin,True,35,35,RANGE RES CORP,Range Resources Corp
 75321W103,PACK,PACK,isin,True,7,7,RANPAK HOLDINGS CORP,Ranpak Holdings Corp
 75340L104,RPID,RPID,isin,True,2,2,RAPID MICRO BIOSYSTEMS INC,Rapid Micro Biosystems Inc
@@ -1922,19 +1855,14 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 778920306,SHAZ,SHAZ,isin,True,2,2,SHARONAI HOLDINGS INC,"SharonAI Holdings, Inc. Class A Common Stock"
 779376102,ROVI,ROVI,symbol,True,13,14,ROVI CORP,Rovi Corp
 780087102,RY,RY,isin,True,9,9,ROYAL BK CDA,Royal Bank of Canada
-780097747,RBSPRR,,none,False,0,6,ROYAL BK SCOTLAND GROUP PLC,
-780097762,RBSPRP,,none,False,0,6,ROYAL BK SCOTLAND GROUP PLC,
-780259206,RDSA,,none,False,0,4,ROYAL DUTCH SHELL PLC,
 780259305,SHEL,SHEL,isin,True,13,13,SHELL PLC,Shell PLC ADR
 781154109,RBRK,RBRK,isin,True,5,5,RUBRIK INC.,"Rubrik, Inc."
 78137L105,RUM,RUM,isin,True,2,2,RUMBLE INC,RUM Group Inc.
 78163D100,RWAY,RWAY,isin,True,19,19,RUNWAY GROWTH FINANCE CORP,Runway Growth Finance Corp
 783513104,RYAAY,RYAAY,symbol,True,7,7,RYANAIR HLDGS PLC,Ryanair Holdings PLC ADR
-783513104,RYAAYXXXX,,none,False,0,2,RYANAIR HLDGS PLC,
 783513203,RYAAY,RYAAY,isin,True,33,33,RYANAIR HOLDINGS PLC,Ryanair Holdings PLC ADR
 78351F107,RYAN,RYAN,isin,True,1,1,RYAN SPECIALTY HOLDINGS INC,Ryan Specialty Group Holdings Inc
 78388J106,SBAC,SBAC,symbol,True,13,13,SBA COMMUNICATIONS CORP,SBA Communications Corp
-78388J106,SBACXXXX,,none,False,0,12,SBA COMMUNICATIONS CORP,
 78392B206,SKHY,SKHY,isin,True,1,1,SK hynix Inc - US ADR,SK Hynix Inc. American Depositary Shares
 78409V104,SPGI,SPGI,isin,True,42,42,S&P GLOBAL INC,S&P Global Inc
 78410G104,SBAC,SBAC,isin,True,31,31,SBA COMMUNICATIONS CORP NEW,SBA Communications Corp
@@ -1991,7 +1919,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 811904101,CKH,CKH,isin,True,4,4,SEACOR Holdings Inc.,Seacor Holdings Inc
 811916105,SA,SA,symbol,True,22,22,SEABRIDGE GOLD INC,Seabridge Gold Inc.
 81211K100,SEE,SEE,isin,True,44,46,Sealed Air Corp - US,Sealed Air Corporation
-812215101,SEGRT,,none,False,0,2,SEAPORT ENTMT GROUP INC,
 812215200,SEG,SEG,isin,True,9,9,SEAPORT ENTMT GROUP INC,Seaport Entertainment Group Inc.
 81234D109,SRSC,SRSCQ,isin,True,11,11,SEARS CDA INC,Sears Canada Inc
 81234D109,SRSCQ,SRSCQ,isin,True,2,2,SEARS CDA INC,Sears Canada Inc
@@ -2041,8 +1968,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 82657M105,SGHT,SGHT,isin,True,5,5,SIGHT SCIENCES INC,Sight Sciences Inc
 82671G100,SGFY,SGFY,isin,True,4,5,SIGNIFY HEALTH INC,Signify Health Inc
 82706C108,SIMO,SIMO,isin,True,3,3,SILICON MOTION TECHNOLOGY CO,Silicon Motion Technology
-82811P101,SRAQ,,none,False,0,2,SILVER RUN ACQUISITION CORP,
-82811P200,SRAQU,,none,False,0,2,SILVER RUN ACQUISITION CORP,
 82812A103,SRUN,SRUN,symbol,True,2,2,SILVER RUN ACQUISITION,Silver Run Acquisition Corporation II Prior To Reverse Merger With Alta Mesa Holdings & Kingfisher
 82812A202,SRUNU,SRUNU,symbol,True,2,2,SILVER RUN ACQUISITION,Silver Run Acquisition II Corp
 828336107,SLW,SLW,symbol,True,2,2,SILVER WHEATON CORP,Silver Wheaton Corp. (USA)
@@ -2097,7 +2022,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 84649R200,CODE,CODE,isin,True,1,2,SPANSION INC,Spansion Inc
 84652J103,ONCE,ONCE,isin,True,2,3,SPARK THERAPEUTICS INC,Spark Therapeutics Inc
 847560109,SE,SE,symbol,False,0,2,SPECTRA ENERGY CORP,Sea Ltd
-84763R101,SPBXXXX,,none,False,0,2,SPECTRUM BRANDS HLDGS INC,
 84790A105,SPB,SPB,isin,True,32,32,SPECTRUM BRANDS HOLDINGS INC,Spectrum Brands Holdings Inc
 848574109,SPR,SPR,isin,True,50,51,Spirit Aerosystems Holdings InC - US,Spirit Aerosystems Holdings Inc
 848577102,SAVE,SAVE,isin,True,28,28,SPIRIT AIRLS INC,Spirit Airlines Inc
@@ -2212,7 +2136,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 88080T104,WULF,WULF,isin,True,3,3,TERAWULF INC,Terawulf Inc
 880890108,TX,TX,isin,True,3,3,TERNIUM SA,Ternium SA ADR
 88104R100,TERP,TERP,symbol,True,7,7,TERRAFORM PWR INC,TerraForm Power Inc
-88104R100,TERPXXXX,,none,False,0,2,TERRAFORM PWR INC,
 88104R209,TERP,TERP,isin,True,2,2,TERRAFORM PWR INC,TerraForm Power Inc
 881569107,TSRO,TSRO,isin,True,3,3,TESARO INC,Tesaro Inc
 881609101,TSO,TSO,symbol,True,16,18,TESORO CORP,Tesoro Corporation
@@ -2295,7 +2218,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 902653104,UDR,UDR,isin,True,2,2,UDR INC,UDR Inc
 902748102,UIL,UIL,symbol,True,2,3,UIL HLDG CORP,UIL Holdings Corp
 902973304,USB,USB,isin,True,54,54,US Bancorp,U.S. Bancorp
-903236107,6107SC,,none,False,0,2,URS CORP NEW,
 903236107,URS,URS,symbol,True,5,5,URS CORP NEW,URS Corp
 90328S500,USAT,USAT,isin,True,1,2,USA TECHNOLOGIES INC,Cantaloupe Inc
 903293405,USG,USG_old,isin,True,23,25,U S G CORP,USG Corporation
@@ -2321,16 +2243,13 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 912909108,X,X,isin,True,42,43,UNITED STATES STL CORP NEW,United States Steel Corporation
 912932100,UNIT,UNIT,isin,True,5,5,UNITI GROUP LLC,Uniti Group Inc
 913017109,UTX,UTX,isin,True,27,29,UNITED TECHNOLOGIES CORP,United Technologies Corporation
-913017117,UTXPRA,,none,False,0,4,UNITED TECHNOLOGIES CORP,
 91307C102,UTHR,UTHR,isin,True,54,54,UNITED THERAPEUTICS CORP DEL,United Therapeutics Corporation
 91324P102,UNH,UNH,isin,True,54,54,UNITEDHEALTH GROUP INC,UnitedHealth Group Incorporated
 91325V108,UNIT,UNIT,symbol,True,20,20,UNITI GROUP INC,Uniti Group Inc
-91325V108,UNITXXXX,,none,False,0,2,UNITI GROUP INC,
 91332U101,U,U,isin,True,25,25,Unity Software Inc,Unity Software Inc
 91336L107,UNVR,UNVR,isin,True,16,16,UNIVAR SOLUTIONS INC,Univar Inc
 913903100,UHS,UHS,isin,True,51,51,UNIVERSAL HLTH SVCS INC,Universal Health Services Inc
 91529Y106,UNM,UNM,isin,True,1,1,UNUM GROUP,Unum Group
-91531F103,UPIP,,none,False,0,10,UNWIRED PLANET INC NEW,
 91680M107,UPST,UPST,isin,True,6,6,UPSTART HLDGS INC,Upstart Holdings Inc
 91688F104,UPWK,UPWK,isin,True,6,6,UPWORK INC,Upwork Inc
 917047102,URBN,URBN,isin,True,10,10,URBAN OUTFITTERS INC,Urban Outfitters Inc
@@ -2343,11 +2262,9 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 91879Q109,MTN,MTN,isin,True,40,40,VAIL RESORTS INC,Vail Resorts Inc
 91911K102,VRX,VRX,isin,True,10,22,VALEANT PHARMACEUTICALS INTE,Valeant Pharmaceuticals International Inc
 91912E105,VALE,VALE,isin,True,32,32,VALE SA,Vale SA ADR
-91912E204,VALEP,,none,False,0,16,VALE SA-SP PREF ADR,
 91913Y100,VLO,VLO,isin,True,54,54,VALERO ENERGY CORP,Valero Energy Corporation
 920253101,VMI,VMI,isin,True,4,4,VALMONT INDS INC,Valmont Industries Inc
 920355104,VAL,VAL,symbol,False,0,2,Valspar Corporation,Valaris Ltd
-92046N102,VCLK,,none,False,0,3,VALUECLICK INC,
 92047W101,VVV,VVV,isin,True,9,9,VALVOLINE INC,Valvoline Inc
 92189F106,GDX,GDX,isin,True,20,20,VANECK VECTORS ETF TR,VanEck Gold Miners ETF
 92189F676,SMH,SMH,isin,True,33,33,VANECK ETF TRUST,VanEck Semiconductor ETF
@@ -2425,7 +2342,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 934423104,WBD,WBD,isin,True,17,18,Warner Bros Discovery Inc - A,Warner Bros Discovery Inc
 934550203,WMG,WMG,isin,True,17,17,WARNER MUSIC GROUP CORP,Warner Music Group
 938824109,WAFD,WAFD,isin,True,38,38,WASHINGTON FED INC,"WaFd, Inc."
-939640108,WPO,,none,False,0,3,The Washington Post Company,
 93964W108,WPG,WPG,symbol,True,3,3,WASHINGTON PRIME GROUP NEW,Washington Prime Group Inc
 941053100,WCN,WCN,symbol,True,8,8,WASTE CONNECTIONS INC,Waste Connections Inc
 94106B101,WCN,WCN,isin,True,42,42,WASTE CONNECTIONS INC,Waste Connections Inc
@@ -2446,7 +2362,6 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 94946T106,WCG,WCG,isin,True,3,5,WELLCARE HEALTH PLANS INC,WellCare Health Plans Inc
 94973V107,WLP,WLP,symbol,True,1,7,WELLPOINT INC,WellPoint Inc
 949746101,WFC,WFC,isin,True,54,54,Wells Fargo & Co,Wells Fargo & Company
-949746119,WFCWS,,none,False,0,10,WELLS FARGO & CO NEW,
 949746804,WFCPRL,WFC-PL,isin,True,4,4,WELLS FARGO & CO,Wells Fargo & Company
 95040Q104,WELL,WELL,isin,True,18,18,Welltower Inc - US REIT,Welltower Inc
 95058W100,WEN,WEN,isin,True,54,54,Wendys Co.,The Wendy’s Co
@@ -2487,9 +2402,7 @@ cusip,ticker,code,source,name_ok,dates_covered,dates_needed,issuer,eodhd_name
 983793100,XPO,XPO,isin,True,36,36,XPO INC,XPO Logistics Inc
 983919101,XLNX,XLNX,isin,True,28,30,Xilinx Inc - US,Xilinx Inc
 984121103,XRX,XRX,symbol,True,17,17,XEROX CORP,Xerox Corp
-984121103,XRXXXXX,,none,False,0,3,XEROX CORP,
 984121608,XRX,XRX,symbol,True,7,7,XEROX CORP,Xerox Corp
-984121608,XRXXXXX,,none,False,0,12,Xerox Holdings Corporation,
 98421M106,XRX,XRX,isin,True,17,17,Xerox Holdings Corp,Xerox Corp
 98422D105,XPEV,XPEV,isin,True,9,9,XPENG INC,Xpeng Inc
 98423F109,XMTR,XMTR,isin,True,2,2,XOMETRY INC,Xometry Inc
@@ -2522,24 +2435,20 @@ D18190898,DB,DB,symbol,True,5,5,DEUTSCHE BANK A G,Deutsche Bank AG
 F21107101,CSTM,CSTM,symbol,True,8,8,CONSTELLIUM SE,Constellium Nv
 G00349103,ABY,ABY,symbol,True,3,3,ABENGOA YIELD PLC,Abengoa Yield Plc
 G0083B108,ACT,ACT,symbol,False,0,7,ACTAVIS PLC,Enact Holdings Inc
-G0083B116,ACTPRA,,none,False,0,2,ACTAVIS PLC,
 G0084W101,ADNT,ADNT,symbol,True,12,12,ADIENT PLC,Adient PLC
 G01125106,AFYA,AFYA,isin,True,5,5,AFYA LTD,Afya Ltd
 G0176J109,ALLE,ALLE,symbol,True,16,16,ALLEGION PUB LTD CO,Allegion PLC
 G0177J108,AGN,AGN,symbol,True,19,21,Allergan plc,Allergan plc
-G0177J116,AGNPRA,,none,False,0,9,ALLERGAN PLC,
 G0232F109,ALCY,ALCY,symbol,False,3,3,ALCHEMY INVTS ACQUISITN CORP,
 G0250X107,AMCR,AMCR,symbol,True,2,2,AMCOR PLC,Amcor PLC
 G02602103,DOX,DOX,symbol,True,7,7,AMDOCS LTD,Amdocs Ltd
 G0260P102,AS,AS,isin,True,2,2,AMER SPORTS INC,"Amer Sports, Inc."
-G03709113,ATMRU,,none,False,0,2,ALTIMAR ACQUISITION CORP II,
 G0370L108,AGC,AGC,symbol,False,0,5,GRAB HOLDINGS LIMITED,Advent Claymore Convertible Securities and Income Fund
 G0370L116,AGCWW,AGCWW,symbol,False,0,19,GRAB HOLDINGS LIMITED,Altimeter Growth Corp
 G0378L100,AU,AU,symbol,True,13,13,ANGLOGOLD ASHANTI PLC,AngloGold Ashanti plc
 G037AX101,AMBA,AMBA,isin,True,3,3,AMBARELLA INC,Ambarella Inc
 G0403H108,AON,AON,symbol,True,26,26,AON PLC,Aon PLC
 G0408V102,AON,AON,symbol,True,28,28,AON PLC,Aon PLC
-G0408V102,AONXXXX,,none,False,0,2,AON PLC,
 G0450A105,ACGL,ACGL,isin,True,12,12,ARCH CAP GROUP LTD,Arch Capital Group Ltd.
 G04553106,ARCE,ARCE,isin,True,14,15,ARCO PLATFORM LTD,Arco Platform 
 G0457F107,ARCO,ARCO,isin,True,27,27,ARCOS DORADOS HOLDINGS INC,Arcos Dorados Holdings Inc
@@ -2547,8 +2456,6 @@ G05384105,AHL,AHL_old2,isin,True,4,4,ASPEN INSURANCE HOLDINGS LTD,Aspen Insuranc
 G0543H109,ASCB,ASCBF,isin,True,2,2,A SPAC II ACQUISITION CORP,A SPAC II Acquisition Corp.
 G0551A103,ARRS,ARRS,symbol,True,3,3,ARRIS INTL INC,ARRIS International Limited
 G06242104,TEAM,TEAM,symbol,True,28,28,ATLASSIAN CORP PLC,Atlassian Corp Plc
-G06242104,TEAMXXXX,,none,False,0,2,ATLASSIAN CORP PLC,
-G0633U119,ASZU,,none,False,0,2,AUSTERLITZ ACQUISITION CORP,
 G0682V109,AVAN,AVAN,isin,True,1,2,AVANTI ACQUISITION CORP,Avanti Acquisition Corp
 G0750C108,AXTA,AXTA,isin,True,46,46,AXALTA COATING SYS LTD,Axalta Coating Systems Ltd
 G0751N103,ABY,ABY,symbol,True,7,7,ATLANTICA YIELD PLC,Abengoa Yield Plc
@@ -2571,7 +2478,6 @@ G16962105,BG,BG,symbol,True,7,7,BUNGE LIMITED,Bunge Global SA
 G1890L107,CPRI,CPRI,isin,True,22,22,CAPRI HOLDINGS LIMITED,Capri Holdings Ltd
 G2007L105,CZOO,CZOO,isin,True,7,7,CAZOO GROUP LTD,Cazoo Group Ltd
 G2110R114,IMOS,IMOS,symbol,True,14,14,CHIPMOS TECH BERMUDA LTD,ChipMOS Technologies Inc
-G2110R114,R114PS,,none,False,0,2,CHIPMOS TECH BERMUDA LTD,
 G21810109,CCC,CCC,symbol,False,2,6,CLARIVATE PLC,CCC Intelligent Solutions Holdings Inc.
 G21810109,CLVT,CLVT,symbol,True,19,19,CLARIVATE PLC,CLARIVATE PLC
 G25457105,CRDO,CRDO,isin,True,2,2,CREDO TECHNOLOGY GROUP HOLDING LTD,Credo Technology Group Holding Ltd
@@ -2583,7 +2489,6 @@ G27358103,DESP,DESP,isin,True,7,7,DESPEGAR COM CORP,Despegar.com Corp
 G27823106,DLPH,DLPH,symbol,True,4,4,DELPHI AUTOMOTIVE PLC,Delphi Technologies PLC
 G27907107,DOLE,DOLE,symbol,True,6,6,DOLE PLC,Dole PLC
 G28302100,DGNR,DGNR,symbol,True,2,2,DRAGONEER GROWTH OPPRTUN CO,Dragoneer Growth Opportunities Corp
-G28302126,DGNRU,,none,False,0,2,DRAGONEER GROWTH OPPRTUN CO,
 G28315102,DGNU,DGNU,isin,True,1,2,DRAGONEER GROWTH OPT CORP II,Dragoneer Growth Opportunities III Corp
 G28923103,DSEY,DSEY,isin,True,0,2,DIVERSEY HLDGS LTD,Diversey Holdings Ltd
 G29018101,DLO,DLO,isin,True,10,10,DLOCAL LTD,Dlocal Ltd
@@ -2594,7 +2499,6 @@ G30401106,ENDP,ENDP,symbol,True,33,33,ENDO INTL PLC,Endo International PLC
 G3075P101,ESGR,ESGR,isin,True,48,50,Enstar Group Ltd - US,Enstar Group Limited
 G3156P103,ASA,ASA,isin,True,2,2,ASA GOLD AND PRECIOUS MTLS L,ASA Gold and Precious Metals Ltd
 G3157S106,ESV,ESV,symbol,False,18,18,ENSCO PLC,Valaris plc
-G3157S106,ESVXXXX,,none,False,0,2,ENSCO PLC,
 G3166L100,ESV,ESV,symbol,False,0,2,ENSCO ROWAN PLC,Valaris plc
 G3198U102,ESNT,ESNT,isin,True,12,12,ESSENT GROUP LTD,Essent Group Ltd
 G3223R108,EG,EG,isin,True,3,3,EVEREST GROUP LTD,Everest Group Ltd
@@ -2602,7 +2506,6 @@ G3223R108,RE,EG,isin,True,41,41,EVEREST RE GROUP LTD,Everest Group Ltd
 G3323L100,FN,FN,isin,True,43,43,FABRINET,Fabrinet
 G3402M102,FG,FG_old,isin,True,0,2,FGL HLDGS,FGL Holdings
 G3421J106,FERG,FERG,symbol,True,14,14,Ferguson Plc New,Ferguson Enterprises Inc.
-G3421J106,FERGXXXX,,none,False,0,10,Ferguson Plc New,
 G3643J108,FLUT,FLUT,symbol,True,9,9,FLUTTER ENTMT PLC,Flutter Entertainment plc
 G3730V105,FTAI,FTAI,isin,True,12,12,FTAI AVIATION LTD,FTAI Aviation Ltd.
 G3788M114,EROS,EROS,symbol,True,2,2,EROS INTL PLC,Eros STX Global Corporation
@@ -2616,7 +2519,6 @@ G4388N106,HELE,HELE,isin,True,2,2,HELEN OF TROY CORP LTD,Helen of Troy Ltd
 G4412G101,HLF,HLF,isin,True,54,54,HERBALIFE LTD,Herbalife Nutrition Ltd
 G4474Y214,JHG,JHG,symbol,True,18,20,Janus Henderson Group plc,Janus Henderson Group PLC
 G4617B105,HZNP,HZNP,symbol,True,7,7,HORIZON PHARMA PLC,Horizon Pharma PLC
-G4617B105,HZNPXXXX,,none,False,0,2,HORIZON PHARMA PLC,
 G46188101,HZNP,HZNP,symbol,True,17,19,HORIZON THERAPEUTICS PUB L,Horizon Pharma PLC
 G4705A100,ICLR,ICLR,symbol,True,38,38,ICON PUB LTD CO,ICON PLC
 G47567105,INFO,INFO_old1,isin,True,4,5,Ihs Markit Ltd - US,Ihs Markit Ltd
@@ -2638,15 +2540,12 @@ G54085108,LEGA,LEGA,isin,True,3,3,LEAD EDGE GROWTH OPRTUNTS LT,Lead Edge Growth 
 G5480U104,LBTYA,LBTYA,symbol,True,43,43,LIBERTY GLOBAL PLC,Liberty Global PLC Class A
 G5480U120,LBTYK,LBTYK,symbol,True,43,43,LIBERTY GLOBAL PLC,Liberty Global PLC Class C
 G5480U138,LILA,LILA,symbol,True,10,10,LIBERTY GLOBAL PLC,Liberty Latin America Ltd
-G5480U138,LILAXXXX,,none,False,0,2,LIBERTY GLOBAL PLC,
 G5480U153,LILAK,LILAK,symbol,True,10,10,LIBERTY GLOBAL PLC,Liberty Latin America Ltd Class C
-G5480U153,LILAKXXXX,,none,False,0,2,LIBERTY GLOBAL PLC,
 G5494J103,LIN,LIN,symbol,True,17,17,LINDE PLC,Linde plc Ordinary Shares
 G54950103,LIN,LIN,symbol,True,15,15,LINDE PLC,Linde plc Ordinary Shares
 G5509L101,LIVN,LIVN,symbol,True,37,37,LIVANOVA PLC,LivaNova PLC
 G5784H106,MANU,MANU,isin,True,37,37,MANCHESTER UTD PLC NEW,Manchester United Ltd
 G5785G107,MNK,MNK,symbol,True,0,24,MALLINCKRODT PUB LTD CO,Mallinckrodt plc
-G58249106,MRKT,,none,False,0,2,Markit Ltd,
 G5876H105,MRVL,MRVL,symbol,True,27,27,MARVELL TECHNOLOGY GROUP LTD,Marvell Technology Group Ltd
 G5960L103,MDT,MDT,symbol,True,39,39,MEDTRONIC PLC,Medtronic PLC
 G60754101,KORS,KORS,isin,True,22,23,MICHAEL KORS HLDGS LTD,Michael Kors Holdings Limited
@@ -2670,9 +2569,7 @@ G68707101,PAGS,PAGS,isin,True,32,32,PAGSEGURO DIGITAL LTD,PagSeguro Digital Ltd
 G6964L107,PSFE,PSFE,symbol,True,4,4,PAYSAFE LIMITED,Paysafe Ltd
 G7483N129,RTP,RTP,symbol,True,1,2,REINVENT TECHNOLOGY PARTNERS,Reinvent Technology Partners
 G7496G103,RNR,RNR,isin,True,20,20,RENAISSANCERE HLDGS LTD,Renaissancere Holdings Ltd
-G75130123,RPLAU,,none,False,0,3,REPLAY ACQUISITION CORP,
 G75529100,RONI,RONI,isin,True,2,3,RICE ACQUISITION CORP II,Rice Acquisition Corp II
-G7552B121,LEAPU,,none,False,0,2,RIBBIT LEAP LTD,
 G76279101,ROIV,ROIV,isin,True,20,20,ROIVANT SCIENCES LTD,Roivant Sciences Ltd
 G7709Q104,RPRX,RPRX,symbol,True,10,10,ROYALTY PHARMA PLC,Royalty Pharma Plc
 G7945M107,STX,STX,symbol,True,33,33,SEAGATE TECHNOLOGY PLC,Seagate Technology PLC
@@ -2708,7 +2605,6 @@ G94368100,WCRX,WCRX,symbol,True,1,3,WARNER CHILCOTT PLC IRELAND,Warner Chilcott 
 G9456A100,GLNG,GLNG,isin,True,2,2,GOLAR LNG LTD,Golar LNG Limited
 G9460G101,VAL,VAL,isin,True,11,11,VALARIS LTD,Valaris Ltd
 G9460M108,WPCB,WPCB,isin,True,4,4,WARBURG PINCUS CAPTAL CORP I,Warburg Pincus Capital I-B Corp
-G9460M116,WPCBU,,none,False,0,2,WARBURG PINCUS CAPTAL CORP I,
 G9600F104,VGNT,VGNT,symbol,True,2,2,VERSIGENT PLC,Versigent PLC
 G9618E107,WTM,WTM,isin,True,20,20,WHITE MTNS INS GROUP LTD,White Mountains Insurance Group Ltd
 G96629103,WLTW,WLTW,symbol,True,23,24,WILLIS TOWERS WATSON PLC LTD,Willis Towers Watson Public Limited Company
@@ -2717,7 +2613,6 @@ G96666105,WSH,WLTW,isin,True,11,11,WILLIS GROUP HOLDINGS PLC,Willis Towers Watso
 G97822103,PRGO,PRGO,symbol,True,23,23,PERRIGO CO PLC,Perrigo Company PLC
 G98239109,XP,XP,isin,True,28,28,XP INC,Xp Inc
 G98294104,XL,XL_old,isin,True,2,3,XL Group Ltd.,XL Group Ltd
-H0023R105,ACE,,none,False,0,2,ACE LTD,
 H00263105,ACIU,ACIU,symbol,True,11,11,Ac Immune Sa,AC Immune Ltd
 H01301128,ALC,ALC,symbol,True,29,29,ALCON AG,Alcon AG
 H1467J104,CB,CB,symbol,True,43,43,CHUBB LIMITED,Chubb Ltd
@@ -2792,9 +2687,7 @@ T19377109,BSP,BSP,symbol,True,1,1,BENDING SPOONS SPA,Bending Spoons S.p.A.
 V5633W109,MMYT,MMYT,symbol,True,54,54,MAKEMYTRIP LTD,MakeMyTrip Limited
 V7780T103,RCL,RCL,symbol,True,49,49,ROYAL CARIBBEAN GROUP,Royal Caribbean Cruises Ltd
 Y0486S104,AVGO,AVGO,symbol,False,8,8,AVAGO TECHNOLOGIES LTD,Broadcom Inc
-Y0486S104,AVGOXXXX,,none,False,0,2,AVAGO TECHNOLOGIES LTD,
 Y09827109,AVGO,AVGO,symbol,True,9,9,BROADCOM LTD,Broadcom Inc
-Y09827109,AVGOXXXX,,none,False,0,2,BROADCOM LTD,
 Y2065G121,DHT,DHT,isin,True,13,13,DHT HOLDINGS INC,DHT Holdings Inc
 Y2187A127,EGLE,EGLE,symbol,False,0,6,EAGLE BULK SHIPPING INC,Global X S&P 500 U.S. Revenue Leaders ETF
 Y2187A143,EGLE,EGLE,symbol,False,0,8,EAGLE BULK SHIPPING INC,Global X S&P 500 U.S. Revenue Leaders ETF
@@ -2807,3 +2700,192 @@ Y8162K204,SBLK,SBLK,isin,True,38,38,STAR BULK CARRIERS CORP,Star Bulk Carriers C
 Y8213L102,SEMI,SEMI,symbol,True,0,10,SUNEDISON SEMICONDUCTOR LTD,Columbia Seligman Semiconductor & Technology ETF
 Y8564M105,TGP,TGP,isin,True,6,6,TEEKAY LNG PARTNERS L P,Teekay LNG Partners L.P.
 Y95308105,WVE,WVE,symbol,True,14,14,WAVE LIFE SCIENCES LTD,Wave Life Sciences Ltd
+00181T107,AMRK,,yahoo_symbol,,,,A-MARK PRECIOUS METALS INC,
+00445A100,SLRN,,yahoo_symbol,,,,ACELYRIN INC,
+00765F101,AAV,,yahoo_symbol,,,,ADVANTAGE OIL AND GAS,
+009119108,AFLYY,AFLYY,yahoo_symbol,,,,AIR FRANCE-KLM,
+011527108,AGI,AGI,yahoo_symbol,,,,ALAMOS GOLD,
+01449J204,ALRPRB,,yahoo_symbol,,,,ALERE INC,
+015658107,ASTL,ASTL,yahoo_symbol,,,,ALGOMA STEEL GROUP INC,
+02217A110,AMPSWS,,yahoo_symbol,,,,ALTUS POWER INC,
+022307102,ALMS,ALMS,yahoo_symbol,,,,ALUMIS INC,
+026874156,AIGWS,,yahoo_symbol,,,,AMERICAN INTL GROUP INC,
+028591105,ANAT,,yahoo_symbol,,,,AMERICAN NATIONAL,
+03027X308,AMTPRA,,yahoo_symbol,,,,AMERICAN TOWER CORP NEW,
+03027X407,AMTPRB,,yahoo_symbol,,,,AMERICAN TOWER CORP NEW,
+03748R747,AIV,AIV,yahoo_symbol,,,,APARTMENT INVT & MGMT CO,
+03769M304,APOPRA,,yahoo_symbol,,,,APOLLO GLOBAL MGMT INC,
+03965L100,ARNC,,yahoo_symbol,,,,ARCONIC INC,
+04335A105,ARVN,ARVN,yahoo_symbol,,,,ARVINAS INC,
+04956D107,ATMU,ATMU,yahoo_symbol,,,,ATMUS FILTRATION TECHNOLOGIES INC,
+05155C105,AUQ,,yahoo_symbol,,,,AURICO GOLD,
+060505146,BACWSA,,yahoo_symbol,,,,BANK AMER CORP,
+060505153,BACWSB,,yahoo_symbol,,,,BANK AMER CORP,
+07556Q881,BZH,BZH,yahoo_symbol,,,,BEAZER HOMES USA INC,
+110122157,BMYRT,,yahoo_symbol,,,,BRISTOL-MYERS SQUIBB CO,
+12510J114,CBAHWS,,yahoo_symbol,,,,CBRE ACQUISITION HLDGS INC,
+128195104,CAA,,yahoo_symbol,,,,CALATLANTIC GROUP,
+14161W105,CDLX,CDLX,yahoo_symbol,,,,CARDLYTICS INC,
+141633107,CRCM,,yahoo_symbol,,,,CARE COM INC,
+14179K101,CRGX,,yahoo_symbol,,,,CARGO THERAPEUTICS INC,
+14888D208,CBIO,CBIO,yahoo_symbol,,,,CATALYST BIOSCIENCES INC,
+150602605,CDR,,yahoo_symbol,,,,CEDAR REALTY TRUST INC,
+152006102,CGAU,CGAU,yahoo_symbol,,,,CENTERRA GOLD INC.,
+152413100,CBC,CBC,yahoo_symbol,,,,CENTRAL BANCOMPANY,
+153436100,CEE,CEE,yahoo_symbol,,,,CENTRAL & EASTERN EUROPE FD,
+172967226,CWSA,,yahoo_symbol,,,,CITIGROUP INC,
+192108504,CDE,CDE,yahoo_symbol,,,,COEUR MINING,
+199333105,CMCO,CMCO,yahoo_symbol,,,,COLUMBUS MCKINNON CORP N Y,
+203233408,CWHPRD,,yahoo_symbol,,,,COMMONWEALTH REIT,
+20341J104,CSAL,,yahoo_symbol,,,,COMMUNICATIONS SALES&LEAS IN,
+20441W203,ABV,,yahoo_symbol,,,,COMPANHIA DE BEBIDAS DAS AME,
+21241B100,CTRA,,yahoo_symbol,,,,CONTURA ENERGY INC,
+21872L104,CPLG,,yahoo_symbol,,,,COREPOINT LODGING INC,
+22717L101,CRON,CRON,yahoo_symbol,,,,CRONOS GROUP INC,
+228227500,CCIPRA,,yahoo_symbol,,,,CROWN CASTLE INTL CORP,
+22822V200,CCIPRA,,yahoo_symbol,,,,CROWN CASTLE INTERNATIONAL CORP,
+22822V309,CCIPRA,,yahoo_symbol,,,,CROWN CASTLE INTERNATIONAL CORP,
+23255M105,CYCN,CYCN,yahoo_symbol,,,,CYCLERION THERAPEUTICS INC,
+257559203,UFS,,yahoo_symbol,,,,DOMTAR CORP,
+264147109,DCO,DCO,yahoo_symbol,,,,DUCOMMUN INC DEL,
+26884U208,EPRPRC,,yahoo_symbol,,,,EPR PROPERTIES,
+284902509,EGO,EGO,yahoo_symbol,,,,ELDORADO GOLD CORP,
+292218104,EIG,EIG,yahoo_symbol,,,,EMPLOYERS HLDGS INC,
+29248N209,EPWRU,,yahoo_symbol,,,,EMPOWERMENT & INCLUSION CAPI,
+30190A104,FG,FG,yahoo_symbol,,,,F&G ANNUITIES & LIFE INC,
+30734W208,FPACU,,yahoo_symbol,,,,FAR PT ACQUISITION CORP,
+316773100,FITB,FITB,yahoo_symbol,,,,FIFTH THIRD BANCORP,
+33832D205,FVE,,yahoo_symbol,,,,FIVE STAR SENIOR LIVING INC,
+34407D109,FLY,FLY,yahoo_symbol,,,,FLY LEASING,
+34619R201,FRXU,,yahoo_symbol,,,,FOREST ROAD ACQUISITION CORP,
+34959J207,FTVPRA,,yahoo_symbol,,,,FORTIVE CORP,
+35471R106,FSP,FSP,yahoo_symbol,,,,FRANKLIN STR PPTYS CORP,
+36237H101,GIII,GIII,yahoo_symbol,,,,G III APPAREL GROUP LTD,
+36257Y109,GOTU,GOTU,yahoo_symbol,,,,GAOTU TECHEDU INC,
+36315X101,LKFT,LKFT,yahoo_symbol,,,,LAKEFRONT BIOTHERAPEUTICS NV,
+36352H100,GAU,GAU,yahoo_symbol,,,,GALIANO GOLD INC,
+379577208,GMED,GMED,yahoo_symbol,,,,GLOBUS MED INC,
+38059T106,GFI,GFI,yahoo_symbol,,,,GOLD FIELDS LTD,
+38341P102,GOSS,GOSS,yahoo_symbol,,,,GOSSAMER BIO INC,
+387437114,GRPU,,yahoo_symbol,,,,GRANITE REAL ESTATE INVESTMENT TRUST,
+416515120,HIGWS,,yahoo_symbol,,,,HARTFORD FINL SVCS GROUP INC,
+42217K601,HCNPRI,,yahoo_symbol,,,,HEALTH CARE REIT INC,
+43785V102,HMST,,yahoo_symbol,,,,HOMESTREET INC,
+438128308,HMC,HMC,yahoo_symbol,,,,HONDA MOTOR CO ADR,
+440327104,HMN,HMN,yahoo_symbol,,,,HORACE MANN EDUCATORS,
+443628102,HBM,HBM,yahoo_symbol,,,,HUDBAY MINERALS,
+45579U109,SUPN,SUPN,yahoo_symbol,,,,INDIVIOR PLC,
+457642205,INOD,INOD,yahoo_symbol,,,,INNODATA INC,
+457651107,INVX,INVX,yahoo_symbol,,,,INNOVEX INTERNATIONAL INC,
+46634E114,JPMWS,,yahoo_symbol,,,,JPMORGAN CHASE & CO,
+46817M107,JXN,JXN,yahoo_symbol,,,,JACKSON FINANCIAL INC,
+492327101,KROS,KROS,yahoo_symbol,,,,KEROS THERAPEUTICS INC,
+49456B119,KMIWS,,yahoo_symbol,,,,KINDER MORGAN INC DEL,
+49456B200,KMIPRA,,yahoo_symbol,,,,KINDER MORGAN INC/DE,
+500631106,KEP,KEP,yahoo_symbol,,,,KOREA ELECTRIC POWER CORP,
+52177G102,LEAF,,yahoo_symbol,,,,LEAF GROUP LTD,
+52634L108,LNSR,LNSR,yahoo_symbol,,,,LENSAR INC,
+52661A108,DRS,DRS,yahoo_symbol,,,,LEONARDO DRS INC,
+531229300,LMCK,,yahoo_symbol,,,,LIBERTY MEDIA CORP DELAWARE,
+534187117,LNCWS,,yahoo_symbol,,,,LINCOLN NATL CORP IND,
+54319Q204,LGVU,,yahoo_symbol,,,,LONGVIEW ACQUISITION CORP II,
+552697104,MDCA,,yahoo_symbol,,,,MDC PARTNERS INC,
+55305B101,MHO,MHO,yahoo_symbol,,,,M/I HOMES,
+55315D105,MMAC,,yahoo_symbol,,,,MMA CAPITAL HOLDINGS INC,
+55939A107,MAGN,MAGN,yahoo_symbol,,,,MAGNERA CORP,
+57638P104,MBC,MBC,yahoo_symbol,,,,MASTERBRAND INC,
+580645109,MHFI,,yahoo_symbol,,,,MCGRAW HILL FINL INC,
+590328209,MACK,,yahoo_symbol,,,,MERRIMACK PHARMACEUTICALS INC,
+601137102,MRP,MRP,yahoo_symbol,,,,MILLROSE PPRYS INC,
+60783X104,MODV,,yahoo_symbol,,,,MODIVCARE INC,
+62878D100,NABL,NABL,yahoo_symbol,,,,N-ABLE INC,
+62913F508,NIHD,,yahoo_symbol,,,,NII HLDGS INC,
+64031N108,NNI,NNI,yahoo_symbol,,,,NELNET INC,
+64944P307,NYCBPRU,,yahoo_symbol,,,,NY COMMUNITY CAP TRUST V,
+65248E104,NWSA,NWSA,yahoo_symbol,,,,NEWS CORP,
+65339F655,NEEPRV,,yahoo_symbol,,,,NEXTERA ENERGY INC,
+65339F663,NEEPRS,,yahoo_symbol,,,,NEXTERA ENERGY INC,
+65535H208,NMR,NMR,yahoo_symbol,,,,NOMURA HOLDINGS INC,
+66988K102,NCQ,,yahoo_symbol,,,,NOVACOPPER INC,
+674215207,CHRD,CHRD,yahoo_symbol,,,,CHORD ENERGY CORP,
+68629Y103,ONL,ONL,yahoo_symbol,,,,ORION GROUP HLDGS INC,
+68827L101,OR,OR,yahoo_symbol,,,,OSISKO GOLD ROYALTIES LTD,
+690469101,OVID,OVID,yahoo_symbol,,,,OVID THERAPEUTICS INC,
+69331C306,PCGPRX,,yahoo_symbol,,,,PG&E CORP,
+698884103,PAR,PAR,yahoo_symbol,,,,PAR TECHNOLOGY CORP,
+717098206,PFSW,,yahoo_symbol,,,,PFSWEB INC,
+719405102,PLAB,PLAB,yahoo_symbol,,,,PHOTRONICS,
+729139105,PLRX,PLRX,yahoo_symbol,,,,PLIANT THERAPEUTICS INC,
+74164F103,PRIM,PRIM,yahoo_symbol,,,,PRIMORIS SVCS CORP,
+74366E102,PTGX,PTGX,yahoo_symbol,,,,PROTAGONIST THERAPEUTICS INC,
+74640Y106,PRPL,PRPL,yahoo_symbol,,,,PURPLE INNOVATION INC,
+74965L101,RLJ,RLJ,yahoo_symbol,,,,RLJ LODGING TRUST,
+74965L200,RLJPRA,,yahoo_symbol,,,,RLJ LODGING TR,
+752344309,GOLDZZZZ,,yahoo_symbol,,,,RANDGOLD RES LTD,
+755408101,RDI,RDI,yahoo_symbol,,,,READING INTERNATIONAL INC,
+76117W109,RFP,,yahoo_symbol,,,,RESOLUTE FOREST PRODUCTS,
+761330109,RVNC,,yahoo_symbol,,,,REVANCE THERAPEUTICS INC,
+780097747,RBSPRR,,yahoo_symbol,,,,ROYAL BK SCOTLAND GROUP PLC,
+780097762,RBSPRP,,yahoo_symbol,,,,ROYAL BK SCOTLAND GROUP PLC,
+780259206,RDSA,,yahoo_symbol,,,,ROYAL DUTCH SHELL PLC,
+78454L100,SM,SM,yahoo_symbol,,,,SM ENERGY CO,
+786449207,SFE,,yahoo_symbol,,,,SAFEGUARD SCIENTIFICS INC,
+78667J108,SAGE,,yahoo_symbol,,,,SAGE THERAPEUTICS INC,
+801056102,SANM,SANM,yahoo_symbol,,,,SANMINA CORP,
+812215101,SEGRT,,yahoo_symbol,,,,SEAPORT ENTMT GROUP INC,
+816212104,RNAC,RNAC,yahoo_symbol,,,,SELECTA BIOSCIENCES INC,
+82811P101,SRAQ,,yahoo_symbol,,,,SILVER RUN ACQUISITION CORP,
+82811P200,SRAQU,,yahoo_symbol,,,,SILVER RUN ACQUISITION CORP,
+829242106,SBGI,SBGI,yahoo_symbol,,,,SINCLAIR INC,
+83409V104,SOGO,,yahoo_symbol,,,,SOGOU INC,
+84763R101,SPB,SPB,yahoo_symbol,,,,SPECTRUM BRANDS HLDGS INC,
+852312305,STAA,STAA,yahoo_symbol,,,,STAAR SURGICAL CO,
+85256A109,STGW,STGW,yahoo_symbol,,,,STAGWELL INC,
+868157306,SPN,,yahoo_symbol,,,,SUPERIOR ENERGY SVCS INC,
+871332102,SLVM,SLVM,yahoo_symbol,,,,SYLVAMO CORP,
+87427V103,TALK,TALK,yahoo_symbol,,,,TALKSPACE INC,
+896749108,GTS,,yahoo_symbol,,,,TRIPLE-S MGMT CORP,
+90041L105,TPB,TPB,yahoo_symbol,,,,TURNING PT BRANDS INC,
+901109108,TPC,TPC,yahoo_symbol,,,,TUTOR PERINI CORP,
+901384107,TSVT,,yahoo_symbol,,,,2SEVENTY BIO INC,
+90171V204,TRWH,,yahoo_symbol,,,,TWIN RIV WORLDWIDE HLDGS INC,
+90400D108,RARE,RARE,yahoo_symbol,,,,ULTRAGENYX PHARMACEUTICAL INC,
+904708104,UNF,UNF,yahoo_symbol,,,,UNIFIRST CORP MASS,
+911684108,AD,AD,yahoo_symbol,,,,ARRAY DIGITAL INFRASTRUCTURE,
+913017117,UTXPRA,,yahoo_symbol,,,,UNITED TECHNOLOGIES CORP,
+91531F103,UPIP,,yahoo_symbol,,,,UNWIRED PLANET INC NEW,
+91912E204,VALEP,,yahoo_symbol,,,,VALE SA-SP PREF ADR,
+92046N102,VCLK,,yahoo_symbol,,,,VALUECLICK INC,
+93368R101,WSG,,yahoo_symbol,,,,WANDA SPORTS GROUP CO LTD,
+939640108,WPO,,yahoo_symbol,,,,The Washington Post Company,
+949746119,WFCWS,,yahoo_symbol,,,,WELLS FARGO & CO NEW,
+96758W101,WOW,,yahoo_symbol,,,,WIDEOPENWEST INC,
+968223206,WLY,WLY,yahoo_symbol,,,,WILEY JOHN & SONS INC,
+98139A105,WK,WK,yahoo_symbol,,,,WORKIVA INC,
+98888T107,ZIMV,,yahoo_symbol,,,,ZIMVIE INC,
+98979V102,ZVO,,yahoo_symbol,,,,ZOVIO INC,
+G0083B116,ACTPRA,,yahoo_symbol,,,,ACTAVIS PLC,
+G0129K104,AYR,,yahoo_symbol,,,,AIRCASTLE,
+G0177J116,AGNPRA,,yahoo_symbol,,,,ALLERGAN PLC,
+G03709113,ATMRU,,yahoo_symbol,,,,ALTIMAR ACQUISITION CORP II,
+G0633U119,ASZU,,yahoo_symbol,,,,AUSTERLITZ ACQUISITION CORP,
+G0692U109,AXS,AXS,yahoo_symbol,,,,AXIS CAPITAL HOLDINGS,
+G22845104,OCTV,OCTV,yahoo_symbol,,,,OCTAVE INTELLIGENCE PLC,
+G28302126,DGNRU,,yahoo_symbol,,,,DRAGONEER GROWTH OPPRTUN CO,
+G35947202,FLNG,FLNG,yahoo_symbol,,,,FLEX LNG LTD,
+G5005R107,JRVR,JRVR,yahoo_symbol,,,,JAMES RIV GROUP LTD,
+G58249106,MRKT,,yahoo_symbol,,,,Markit Ltd,
+G62185106,MRH,,yahoo_symbol,,,,MONTPELIER RE HOLDINGS,
+G7127P100,PTP,,yahoo_symbol,,,,PLATINUM UNDERWRITERS,
+G75130123,RPLAU,,yahoo_symbol,,,,REPLAY ACQUISITION CORP,
+G7552B121,LEAPU,,yahoo_symbol,,,,RIBBIT LEAP LTD,
+G8192H106,SPNT,SPNT,yahoo_symbol,,,,SIRIUSPOINT LTD,
+G8766E109,TGH,,yahoo_symbol,,,,TEXTAINER GROUP HOLDINGS LTD,
+G9078F107,TRTN,,yahoo_symbol,,,,TRITON INTERNATIONAL LTD,
+G9460M116,WPCBU,,yahoo_symbol,,,,WARBURG PINCUS CAPTAL CORP I,
+G98290102,XL,,yahoo_symbol,,,,XL GROUP,
+H0023R105,ACE,,yahoo_symbol,,,,ACE LTD,
+Y20676105,DSSI,,yahoo_symbol,,,,DIAMOND S SHIPPING,
+Y27183600,GSL,GSL,yahoo_symbol,,,,GLOBAL SHIP LEASE INC- CL A,
+Y4600W108,KARO,KARO,yahoo_symbol,,,,KAROOOOO LTD,
+Y8564W103,TK,TK,yahoo_symbol,,,,TEEKAY CORPORATION,

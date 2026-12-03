@@ -55,11 +55,21 @@ def price_matrix() -> tuple[pd.DataFrame, pd.DataFrame]:
     return raw, raw.ffill()
 
 
-@lru_cache(maxsize=4)
-def load_books(top_holdings: int = 20) -> dict:
-    """{(fund_id, rebalance_date): pd.Series(code -> weight)}."""
+def study_funds() -> set[str]:
+    import json
+    return {f["id"] for f in json.loads((DATA / "funds.json").read_text())}
+
+
+@lru_cache(maxsize=8)
+def load_books(top_holdings: int = 20, all_funds: bool = False) -> dict:
+    """{(fund_id, rebalance_date): pd.Series(code -> weight)}.
+
+    By default only the study's 49 managers (the strategy's universe); all_funds adds the
+    managers in data/extra_funds.json, which are evaluated individually."""
     raw, _ = price_matrix()
     books = pd.read_csv(DATA / "books.csv", dtype={"cusip": str}, parse_dates=["rebalance_date"])
+    if not all_funds:
+        books = books[books["fund_id"].isin(study_funds())]
     books = books[books["rank"] <= top_holdings].copy()
     books["ticker"] = [tickers.resolve(c, d)[0] for c, d in zip(books["cusip"], books["rebalance_date"])]
     cmap = pd.read_csv(DATA / "code_map.csv", dtype=str)[["cusip", "ticker", "code"]].dropna()

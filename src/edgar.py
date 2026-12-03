@@ -159,7 +159,11 @@ def download_holdings(filings: pd.DataFrame, workers: int = 6) -> None:
 
 
 if __name__ == "__main__":
+    # the study's 49 managers, plus managers followed individually (not in the strategy)
     funds = json.loads((DATA / "funds.json").read_text())
+    extra = DATA / "extra_funds.json"
+    if extra.exists():
+        funds += json.loads(extra.read_text())
     step = sys.argv[1] if len(sys.argv) > 1 else "all"
     if step in ("index", "all"):
         df = list_filings(funds)
