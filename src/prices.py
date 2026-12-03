@@ -23,6 +23,7 @@ from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -194,6 +195,56 @@ def write_hist(df: pd.DataFrame) -> None:
         part.to_parquet(path, index=False, compression="zstd")
 
 
+# ----------------------------------------------------------------------------- cleaning
+UP_DOWN = np.log(1.8)      # a jump this large, undone later, is a data episode
+BREAK = np.log(4.0)        # +300 % or -75 % in one session: treated as a data break
+
+
+def clean(close: pd.Series, adj: pd.Series) -> tuple[pd.Series, pd.Series, list[dict]]:
+    """Repair obvious data errors in one stock's history; returns the repairs made.
+
+    * Terminal crash: trailing closes below 25 % of the prior 20-session median
+      (merger or delisting artefacts) are dropped.
+    * Episodes: a jump of +80 % or more later undone by a matching drop (within
+      500 sessions, net move under 20 %) is removed at both ends.
+    * Breaks: any remaining one-session move of +300 % / -75 % or more is set to 0 %.
+    Prices are rebuilt backward from the latest close, so current prices stay exact.
+    """
+    repairs = []
+    c = close.dropna()
+    a = adj.reindex(c.index)
+    while len(c) > 25 and c.iloc[-1] < 0.25 * c.iloc[-21:-1].median():
+        repairs.append({"date": c.index[-1].date(), "kind": "terminal", "move": float(c.iloc[-1] / c.iloc[-2] - 1)})
+        c, a = c.iloc[:-1], a.iloc[:-1]
+    if len(c) < 3:
+        return c, a, repairs
+    lr = np.log(c / c.shift(1)).fillna(0.0).values
+    flag = np.zeros(len(lr), dtype=bool)
+    big = np.where(np.abs(lr) > UP_DOWN)[0]
+    used = set()
+    for i in big:
+        if i in used:
+            continue
+        for j in big[big > i]:
+            if j - i > 500:
+                break
+            if j not in used and np.sign(lr[j]) != np.sign(lr[i]) and abs(lr[i] + lr[j]) < 0.2:
+                flag[i] = flag[j] = True
+                used |= {i, j}
+                repairs += [{"date": c.index[k].date(), "kind": "episode", "move": float(np.expm1(lr[k]))} for k in (i, j)]
+                break
+    for i in np.where((np.abs(lr) > BREAK) & ~flag)[0]:
+        flag[i] = True
+        repairs.append({"date": c.index[i].date(), "kind": "break", "move": float(np.expm1(lr[i]))})
+    if flag.any():
+        fix = np.where(flag, lr, 0.0)
+        # scale everything before each flagged session by that session's move
+        factor = np.exp(np.concatenate([np.cumsum(fix[::-1])[::-1][1:], [0.0]]))
+        c = c * factor
+        a = a * factor
+    return c, a, repairs
+
+
 # ----------------------------------------------------------------------------- loading
 @lru_cache(maxsize=2)
 def load_all(codes_only: bool = False, column: str = "close"):
@@ -212,7 +263,15 @@ def load_all(codes_only: bool = False, column: str = "close"):
             m = (df["code"] == a.code) & (df["date"] < a.before)
             df.loc[m, "close"] /= a.factor
             df.loc[m, "adj_close"] /= a.factor
-    return {c: g.set_index("date")[column] for c, g in df.groupby("code")}
+    out, log = {}, []
+    for code, g in df.groupby("code"):
+        g = g.set_index("date")
+        c, a, rep = clean(g["close"].astype(float), g["adj_close"].astype(float))
+        out[code] = c if column == "close" else a
+        log += [{"code": code, **r} for r in rep]
+    if column == "close" and log:
+        pd.DataFrame(log).to_csv(PRICES / "repairs.csv", index=False)
+    return out
 
 
 # ----------------------------------------------------------------------------- daily update

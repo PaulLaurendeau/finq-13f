@@ -5,6 +5,7 @@
 2. OpenFIGI (current mapping) as a fallback.
 """
 from datetime import date
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -39,8 +40,11 @@ def _resolve(cusip: str, day: int) -> tuple[str | None, str]:
     if rec is not None:
         syms, first, last = rec
         gap = np.where((first <= day) & (day <= last), 0,
-                       np.minimum(np.abs(day - first), np.abs(day - last)))
-        return normalize(syms[int(np.argmin(gap))]), "sec_ftd"
+                       np.minimum(np.abs(day - first), np.abs(day - last))).astype(float)
+        names = [normalize(x) for x in syms]
+        gap[[n is None for n in names]] = np.inf
+        if np.isfinite(gap).any():
+            return names[int(np.argmin(gap))], "sec_ftd"
     if cusip in figi:
         return normalize(figi[cusip]), "openfigi"
     return None, "unmapped"
@@ -51,6 +55,18 @@ def resolve(cusip: str, on) -> tuple[str | None, str]:
     return _resolve(cusip, day)
 
 
-def normalize(sym: str) -> str:
-    """Class shares as BRK-B (EODHD / Yahoo style)."""
-    return sym.replace("/", "-").replace(".", "-").strip()
+def normalize(sym: str) -> str | None:
+    """Class shares as BRK-B (EODHD / Yahoo style).
+
+    The fails-to-deliver files sometimes pad retired symbols with 'XXXX' (GOOGXXXX)
+    or use placeholders built from the CUSIP (A309PS): the first is stripped, the
+    second rejected.
+    """
+    sym = str(sym).strip().upper()
+    if sym.endswith("XXXX") and len(sym) > 4:
+        sym = sym[:-4]
+    if re.search(r"\d", sym) and sym.endswith("PS"):
+        return None
+    if not re.fullmatch(r"[A-Z][A-Z0-9./-]{0,9}", sym):
+        return None
+    return sym.replace("/", "-").replace(".", "-")
