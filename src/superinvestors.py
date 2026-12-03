@@ -58,6 +58,20 @@ def window_return(s: pd.Series, start, annualize=False):
     return tot
 
 
+def calendar_years(s: pd.Series) -> dict:
+    """{year: {"r": return, "partial": bool}}; a first year that starts mid-year is partial,
+    and so is the current year (to date)."""
+    s = s.dropna()
+    out = {}
+    for y in range(s.index[0].year, s.index[-1].year + 1):
+        part = s[s.index.year == y]
+        prev = s[s.index.year < y]
+        start = prev.iloc[-1] if len(prev) else part.iloc[0]
+        out[str(y)] = {"r": r5(part.iloc[-1] / start - 1),
+                       "partial": bool(not len(prev) or y == s.index[-1].year)}
+    return out
+
+
 def stats(s: pd.Series, last: pd.Timestamp) -> dict:
     s = s.dropna()
     start = s.index[0]
@@ -115,6 +129,8 @@ def main():
         table[m["id"]]["since_common"] = r5(window_return(s, common))
         table[m["id"]]["since_common_cagr"] = r5(window_return(s, common, annualize=True))
         table[m["id"]]["since_oldest_cagr"] = r5(window_return(s, oldest, annualize=True))
+        # indices start with the oldest manager, so their first year covers the same months
+        table[m["id"]]["years_ret"] = calendar_years(s if m["kind"] == "fund" else s.loc[oldest:])
 
     # current positions of each manager
     names = pd.read_csv(DATA / "books.csv", usecols=["cusip", "issuer"], dtype=str).drop_duplicates("cusip", keep="last")

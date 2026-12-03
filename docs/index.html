@@ -60,6 +60,9 @@ details { border-bottom: 1px solid var(--border); padding: 8px 0; }
 details summary { cursor: pointer; }
 details table { margin-top: 8px; font-size: 13.5px; }
 details td:nth-child(2) { text-align: left; white-space: normal; }
+#years td, #years th { padding: 7px 7px; }
+#years td.beat { font-weight: 650; }
+#years td.part { font-style: italic; }
 footer { color: var(--ink-2); font-size: 13px; margin-top: 26px; }
 </style>
 </head>
@@ -95,6 +98,12 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 26px; }
     <div class="head"><h2>Rendements</h2></div>
     <p class="note">Avec dividendes, sans frais. « Par an » = rendement annuel composé.</p>
     <div class="scroll"><table id="perf"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Rendement par année civile</h2></div>
+    <p class="note" id="yearnote"></p>
+    <div class="scroll"><table id="years"></table></div>
   </section>
 
   <section class="card">
@@ -170,6 +179,20 @@ function render(D) {
       <td>${pct(t.since_oldest_cagr)}</td><td class="${sign(t.ytd)}">${pct(t.ytd)}</td><td class="${sign(t.m3)}">${pct(t.m3)}</td>
       <td class="${sign(t.y1)}">${pct(t.y1)}</td><td>${pct(t.y3)}</td><td>${pct(t.y5)}</td><td>${pct(t.max_dd, 0)}</td>
       <td>${b ? "—" : t.start}</td></tr>`; }).join("");
+
+  // calendar-year returns, most recent year first
+  const allYears = [...new Set(ids.flatMap(id => Object.keys(D.table[id].years_ret || {})))].sort().reverse();
+  const spyY = D.table.SPY ? D.table.SPY.years_ret : {};
+  document.getElementById("yearnote").innerHTML =
+    `Avec dividendes. <b>Gras</b> : meilleur que le S&P 500 cette année-là. <i>Italique</i> : année incomplète (${y} jusqu'au ${frDate(D.last_session)}, ou première année d'un gestionnaire, depuis son premier achat ; le S&P 500 et le Nasdaq commencent le ${frDate(D.oldest_start)}).`;
+  document.getElementById("years").innerHTML =
+    `<tr><th>Gestionnaire</th>${allYears.map(yr => `<th>${yr}</th>`).join("")}</tr>` +
+    ids.map(id => { const yr = D.table[id].years_ret || {}; const b = benches.includes(id);
+      return `<tr class="${b ? "bench" : ""}"><td>${key(id)}${esc(label[id])}</td>` + allYears.map(k => {
+        const v = yr[k]; if (!v || v.r == null) return `<td>—</td>`;
+        const beat = !b && spyY[k] && spyY[k].r != null && !v.partial && !spyY[k].partial ? v.r > spyY[k].r
+                   : (!b && spyY[k] && k === y ? v.r > spyY[k].r : false);
+        return `<td class="${sign(v.r)}${beat ? " beat" : ""}${v.partial ? " part" : ""}">${pct(v.r, 1)}</td>`; }).join("") + `</tr>`; }).join("");
 
   // positions
   const P = D.positions;
