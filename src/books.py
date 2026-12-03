@@ -92,6 +92,7 @@ def book_for(filings: pd.DataFrame, rebal: date) -> tuple[list[str], list[dict]]
     base_i = bases[-1] if bases else 0
     used = [docs[base_i]] + [(r, d) for r, d in docs[base_i + 1:] if is_addition(d)]
     holdings = [h for _, d in used for h in d["holdings"]]
+    book_for.last_accepted = max(r.accepted_ny for r, _ in used)
     return [r.accession for r, _ in used], holdings
 
 
@@ -103,11 +104,26 @@ def build() -> pd.DataFrame:
     today = datetime.now(NY).date()
     rows = []
     for qe in quarter_ends(date(2013, 6, 30), today):
-        rebal = rebalance_date(qe)
+        rebal0 = rebalance_date(qe)
+        next_rebal = rebalance_date((pd.Timestamp(qe) + pd.offsets.QuarterEnd(1)).date())
         for fund_id, ff in filings[filings["period_d"] == qe].groupby("fund_id"):
             best = None
-            for cik, fc in ff.groupby("cik"):
-                res = book_for(fc, rebal)
+            # A filing made after the deadline is bought at the close of the first session
+            # after it was filed, provided that comes before the next quarter's purchase.
+            for rebal in (rebal0, "late"):
+              if best is not None:
+                  break
+              for cik, fc in ff.groupby("cik"):
+                if rebal == "late":
+                    res = book_for(fc, next_rebal)
+                    if res is None:
+                        continue
+                    when = next(x for x in _sessions if x > book_for.last_accepted.date())
+                    if when >= next_rebal:
+                        continue
+                else:
+                    when = rebal
+                    res = book_for(fc, rebal)
                 if res is None:
                     continue
                 accs, holdings = res
@@ -117,10 +133,10 @@ def build() -> pd.DataFrame:
                     continue
                 total = eq["value_usd"].sum()
                 if best is None or total > best[2]:
-                    best = (cik, accs, total, eq)
+                    best = (cik, accs, total, eq, when)
             if best is None:
                 continue
-            cik, accs, total, eq = best
+            cik, accs, total, eq, rebal = best
             agg = (eq.groupby("cusip", as_index=False)
                      .agg(issuer=("issuer", "first"), cls=("class", "first"),
                           value_usd=("value_usd", "sum"), shares=("shares", "sum"))
