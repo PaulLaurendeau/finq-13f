@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINQ 13F — Copier les meilleurs gestionnaires</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --surface-0: #f6f6f4; --surface-1: #ffffff; --border: #e3e3df;
+  --text-primary: #191919; --text-secondary: #666666; --grid: #ececec;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894;
+  --good: #0a7d2c; --bad: #c4302b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --border: #2c2c2c;
+    --text-primary: #efefef; --text-secondary: #9c9c9c; --grid: #2a2a2a;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888;
+    --good: #3fbf62; --bad: #eb6263;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 60px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+.sub { color: var(--text-secondary); margin: 0 0 22px; }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px;
+  padding: 18px 20px; margin-bottom: 18px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .label { color: var(--text-secondary); font-size: 13px; }
+.tile .value { font-size: 26px; font-weight: 650; margin: 2px 0; font-variant-numeric: tabular-nums; }
+.tile .cmp { color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
+.pos { color: var(--good); } .neg { color: var(--bad); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.seg button { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; }
+.seg button:first-child { border-radius: 6px 0 0 6px; } .seg button:last-child { border-radius: 0 6px 6px 0; }
+.seg button + button { border-left: none; }
+.seg button.on { background: var(--text-primary); color: var(--surface-1); }
+.chart { position: relative; height: 360px; } .chart.small { height: 190px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 550; font-size: 13px; }
+td.n, th.n { text-align: right; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .grid2 { grid-template-columns: 1fr; } }
+.muted { color: var(--text-secondary); font-size: 13px; }
+details summary { cursor: pointer; padding: 4px 0; }
+.pill { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 99px;
+  border: 1px solid var(--border); color: var(--text-secondary); margin: 1px 3px 1px 0; }
+.bar { height: 6px; background: var(--series-1); border-radius: 3px; }
+#holdings tr.more { display: none; } #holdings.all tr.more { display: table-row; }
+.seg-btn { border: 1px solid var(--border); background: var(--surface-1); color: var(--text-primary);
+  padding: 6px 12px; border-radius: 6px; font: inherit; font-size: 13px; cursor: pointer; }
+footer { color: var(--text-secondary); font-size: 13px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Copier les gestionnaires 13F les mieux classés</h1>
+  <p class="sub" id="sub">Chargement…</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card">
+    <div class="row">
+      <h2 style="margin:0;flex:1">Valeur du portefeuille (1 $ investi)</h2>
+      <div class="seg" id="range"></div>
+      <div class="seg" id="scale"><button data-v="linear" class="on">Linéaire</button><button data-v="logarithmic">Log</button></div>
+    </div>
+    <div class="chart"><canvas id="navChart" aria-label="Valeur du portefeuille comparée à SPY"></canvas></div>
+    <h2 style="margin:18px 0 6px">Repli depuis le sommet</h2>
+    <div class="chart small"><canvas id="ddChart" aria-label="Drawdown"></canvas></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>Fonds retenus</h2>
+      <p class="muted" id="selNote"></p>
+      <table id="selected"></table>
+    </section>
+    <section class="card">
+      <h2>Prochain rééquilibrage</h2>
+      <div id="next"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>Positions actuelles</h2>
+    <p class="muted">Poids cible fixé au dernier rééquilibrage ; le poids actuel dérive avec les prix jusqu'au prochain.</p>
+    <table id="holdings"></table>
+    <p><button id="moreBtn" hidden class="seg-btn"></button></p>
+  </section>
+
+  <section class="card">
+    <h2>Classement des gestionnaires au dernier rééquilibrage</h2>
+    <p class="muted">Score = rendement excédentaire moyen sur SPY des positions publiées, sur les 4 derniers trimestres.</p>
+    <table id="ranking"></table>
+  </section>
+
+  <section class="card">
+    <h2>Rendement par trimestre de détention</h2>
+    <div class="chart"><canvas id="perChart" aria-label="Rendement par trimestre"></canvas></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card"><h2>Variantes</h2><p class="muted">Mêmes dates, mêmes frais.</p><table id="variants"></table></section>
+    <section class="card"><h2>Portefeuilles témoins</h2><table id="controls"></table>
+      <h2 style="margin-top:20px">Sensibilité aux frais</h2><table id="fees"></table>
+      <h2 style="margin-top:20px">Sous-périodes</h2><table id="subp"></table></section>
+  </div>
+
+  <section class="card">
+    <h2>Journal des rééquilibrages</h2>
+    <div id="log"></div>
+  </section>
+
+  <section class="card">
+    <h2>Méthode</h2>
+    <p>Réplication de l'étude Tradytics « Can copying hedge fund holdings beat the market? ». 49 gestionnaires déclarant un formulaire 13F.
+    À chaque rééquilibrage (fin de trimestre + 45 jours, à la clôture de la séance suivante), chaque gestionnaire est noté selon le rendement
+    excédentaire sur SPY de ses 20 plus grosses positions publiées, sur les 4 derniers trimestres. Les 5 meilleurs forment le portefeuille,
+    pondérés selon leur score. Frais de 10 points de base sur les montants échangés. Rendements de prix (dividendes exclus).</p>
+    <p class="muted">Sources : SEC EDGAR (formulaires 13F), fichiers SEC des défauts de livraison (correspondance CUSIP → symbole),
+    EODHD (historique des prix) et Yahoo Finance (mises à jour quotidiennes). Portefeuille fictif à des fins de recherche ; ceci n'est pas un conseil financier.
+    Les 13F sont publiés jusqu'à 45 jours après la fin du trimestre et ne montrent que les positions longues américaines.</p>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<script>
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pct = (x, d = 1) => x == null ? "—" : (x * 100).toFixed(d).replace(".", ",") + " %";
+const num = (x, d = 2) => x == null ? "—" : x.toFixed(d).replace(".", ",");
+const sign = x => x == null ? "" : (x >= 0 ? "pos" : "neg");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const frDate = s => new Date(s + "T12:00:00").toLocaleDateString("fr-CA", {day: "numeric", month: "long", year: "numeric"});
+
+fetch("data.json", {cache: "no-store"}).then(r => r.json()).then(render);
+
+function render(D) {
+  const M = D.metrics.strategy, S = D.metrics.spy;
+  document.getElementById("sub").textContent =
+    `Dernière séance : ${frDate(D.last_session)} · backtest depuis le ${frDate(D.start)} · suivi en direct depuis le ${frDate(D.live_since)}`;
+  const tiles = [
+    ["Rendement annualisé", pct(M.annual_return), `SPY ${pct(S.annual_return)}`, M.annual_return - S.annual_return],
+    ["Depuis le dernier rééquilibrage", pct(D.current.return_since_rebalance.strategy),
+      `SPY ${pct(D.current.return_since_rebalance.spy)}`, D.current.return_since_rebalance.strategy - D.current.return_since_rebalance.spy],
+    ["Depuis le début de l'année", pct(D.ytd.strategy), `SPY ${pct(D.ytd.spy)}`, D.ytd.strategy - D.ytd.spy],
+    ["Ratio de Sharpe", num(M.sharpe), `IC 95 % ${num(M.sharpe_ci[0])} à ${num(M.sharpe_ci[1])} · SPY ${num(S.sharpe)}`, null],
+    ["Repli maximal", pct(M.max_drawdown), `SPY ${pct(S.max_drawdown)}`, null],
+    ["Bêta face à SPY", num(M.beta), `alpha ${pct(M.alpha_annual)}/an (t = ${num(M.alpha_t)})`, null],
+  ];
+  document.getElementById("tiles").innerHTML = tiles.map(([l, v, c, d]) =>
+    `<div class="tile"><div class="label">${l}</div><div class="value ${d == null ? "" : sign(d)}">${v}</div><div class="cmp">${c}</div></div>`).join("");
+
+  charts(D);
+
+  const C = D.current;
+  document.getElementById("selNote").textContent = `Rééquilibrage du ${frDate(C.rebalance_date)}.`;
+  document.getElementById("selected").innerHTML =
+    `<tr><th>Gestionnaire</th><th class="n">Score</th><th class="n">Poids</th></tr>` +
+    C.selected.map(s => `<tr><td>${esc(s.name)}</td><td class="n ${sign(s.score)}">${pct(s.score)}</td><td class="n">${pct(s.weight)}</td></tr>`).join("");
+
+  const N = D.next_rebalance;
+  const days = N ? Math.ceil((new Date(N.date + "T16:00:00") - new Date()) / 864e5) : null;
+  document.getElementById("next").innerHTML = N ?
+    `<p style="font-size:24px;font-weight:650;margin:4px 0">${frDate(N.date)}</p>
+     <p class="muted">${days > 0 ? `Dans ${days} jours. ` : ""}Formulaires 13F du trimestre terminé le ${frDate(N.quarter_end)}
+     (date limite de dépôt : 45 jours après). Les nouveaux dépôts sont intégrés automatiquement ; le portefeuille change à la clôture de cette séance.</p>
+     <p class="muted">Données : ${D.data.filings.toLocaleString("fr-CA")} formulaires 13F, dernier déposé le ${frDate(D.data.latest_filing)}.</p>` : "—";
+
+  document.getElementById("holdings").innerHTML =
+    `<tr><th>Titre</th><th>Nom</th><th class="n">Poids cible</th><th class="n">Poids actuel</th><th class="n">Depuis le rééq.</th><th>Détenu par</th></tr>` +
+    C.holdings.map((h, i) => `<tr class="${i >= 25 ? "more" : ""}"><td><b>${esc(h.code)}</b></td><td>${esc(h.name)}</td><td class="n">${pct(h.target_weight)}</td>
+      <td class="n">${pct(h.current_weight)}</td><td class="n ${sign(h.return_since_rebalance)}">${pct(h.return_since_rebalance)}</td>
+      <td>${h.funds.map(f => `<span class="pill">${esc(f)}</span>`).join("")}</td></tr>`).join("");
+  const moreBtn = document.getElementById("moreBtn");
+  if (C.holdings.length > 25) {
+    moreBtn.hidden = false;
+    moreBtn.textContent = `Afficher les ${C.holdings.length} positions`;
+    moreBtn.onclick = () => { document.getElementById("holdings").classList.toggle("all");
+      moreBtn.textContent = document.getElementById("holdings").classList.contains("all") ? "Réduire" : `Afficher les ${C.holdings.length} positions`; };
+  }
+
+  const maxS = Math.max(...D.ranking.map(r => Math.abs(r.score || 0)), 1e-9);
+  document.getElementById("ranking").innerHTML =
+    `<tr><th class="n">#</th><th>Gestionnaire</th><th class="n">Score</th><th style="width:30%"></th><th class="n">Dernier trimestre</th></tr>` +
+    D.ranking.map((r, i) => `<tr><td class="n">${i + 1}</td><td>${esc(r.name)}${i < D.config.top_funds ? " <span class='pill'>retenu</span>" : ""}</td>
+      <td class="n ${sign(r.score)}">${pct(r.score)}</td>
+      <td><div class="bar" style="width:${Math.abs(r.score) / maxS * 100}%;${r.score < 0 ? "background:var(--series-2)" : ""}"></div></td>
+      <td class="n ${sign(r.last_period_excess)}">${pct(r.last_period_excess)}</td></tr>`).join("");
+
+  const lab = {score: "score", equal: "égal", long: "long", long_short: "long-short"};
+  document.getElementById("variants").innerHTML =
+    `<tr><th>Historique</th><th>Fonds</th><th>Poids</th><th>Côté</th><th class="n">Rend./an</th><th class="n">Repli max</th><th class="n">Sharpe</th></tr>` +
+    D.variants.map(v => `<tr><td>${v.lookback} trim.</td><td>${v.top_funds}</td><td>${lab[v.weighting]}</td><td>${lab[v.side]}</td>
+      <td class="n">${pct(v.annual_return)}</td><td class="n">${pct(v.max_drawdown)}</td><td class="n">${num(v.sharpe)}</td></tr>`).join("");
+  document.getElementById("controls").innerHTML =
+    `<tr><th>Portefeuille</th><th class="n">Rend./an</th><th class="n">Repli max</th></tr>` +
+    D.controls.map(c => `<tr><td>${esc(c.name)}${c.p05 != null ? `<div class="muted">90 % des tirages entre ${pct(c.p05)} et ${pct(c.p95)}</div>` : ""}</td>
+      <td class="n">${pct(c.annual_return)}</td><td class="n">${pct(c.max_drawdown)}</td></tr>`).join("");
+  document.getElementById("fees").innerHTML =
+    `<tr><th>Frais</th><th class="n">Long</th><th class="n">Long-short</th></tr>` +
+    D.fees.map(f => `<tr><td>${f.bps} pb</td><td class="n">${pct(f.long)}</td><td class="n">${pct(f.long_short)}</td></tr>`).join("");
+  const sl = {jusqu_a_2021: "Jusqu'à fin 2021", depuis_2022: "Depuis 2022", "8_derniers_trimestres": "8 derniers trimestres", "16_derniers_trimestres": "16 derniers trimestres"};
+  document.getElementById("subp").innerHTML =
+    `<tr><th>Période</th><th class="n">Stratégie</th><th class="n">SPY</th></tr>` +
+    Object.entries(D.subperiods).map(([k, v]) => `<tr><td>${sl[k] || k}</td><td class="n ${sign(v.strategy - v.spy)}">${pct(v.strategy)}</td><td class="n">${pct(v.spy)}</td></tr>`).join("");
+
+  document.getElementById("log").innerHTML = D.rebalances.map(r =>
+    `<details><summary><b>${frDate(r.date)}</b> — ${r.funds.map(f => esc(f.name)).join(", ")}
+      <span class="muted">· ${r.n_stocks} titres · rotation ${pct(r.turnover, 0)}</span></summary>
+      <table><tr><th>Gestionnaire</th><th class="n">Score</th><th class="n">Poids</th></tr>
+      ${r.funds.map(f => `<tr><td>${esc(f.name)}</td><td class="n">${pct(f.score)}</td><td class="n">${pct(f.weight)}</td></tr>`).join("")}</table></details>`).join("");
+
+  document.getElementById("foot").textContent = `Mis à jour le ${D.generated_at} (heure de New York).`;
+}
+
+function charts(D) {
+  const s = D.series;
+  const grid = css("--grid"), txt = css("--text-secondary");
+  Chart.defaults.color = txt; Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  const mkBase = () => ({
+    responsive: true, maintainAspectRatio: false, animation: false,
+    interaction: {mode: "index", intersect: false},
+    plugins: {legend: {position: "top", align: "start", labels: {boxWidth: 14, boxHeight: 2}},
+      tooltip: {callbacks: {}}},
+    scales: {x: {type: "category", grid: {display: false}, ticks: {maxTicksLimit: 9, autoSkip: true,
+      callback(v) { return this.getLabelForValue(v).slice(0, 7); }}},
+      y: {grid: {color: grid}, border: {display: false}}},
+    elements: {point: {radius: 0, hoverRadius: 4}, line: {borderWidth: 2, tension: 0}},
+  });
+  const nav = new Chart(document.getElementById("navChart"), {type: "line",
+    data: {labels: s.dates, datasets: [
+      {label: "Stratégie (long)", data: s.nav, borderColor: css("--series-1"), backgroundColor: css("--series-1")},
+      {label: "SPY", data: s.spy, borderColor: css("--series-2"), backgroundColor: css("--series-2")},
+      {label: "Long-short", data: D.series_long_short, borderColor: css("--series-3"), backgroundColor: css("--series-3"), hidden: true}]},
+    options: mkBase()});
+  nav.options.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label} : ${num(c.parsed.y)} $`;
+  nav.update();
+  const dd = new Chart(document.getElementById("ddChart"), {type: "line",
+    data: {labels: s.dates, datasets: [
+      {label: "Stratégie", data: s.dd, borderColor: css("--series-1"), backgroundColor: css("--series-1")},
+      {label: "SPY", data: s.dd_spy, borderColor: css("--series-2"), backgroundColor: css("--series-2")}]},
+    options: mkBase()});
+  dd.options.plugins.tooltip.callbacks.label = c => ` ${c.dataset.label} : ${pct(c.parsed.y)}`;
+  dd.options.scales.y.ticks = {callback: v => pct(v, 0)};
+  dd.update();
+
+  const ranges = [["1A", 252], ["3A", 756], ["5A", 1260], ["Tout", 0]];
+  const rbox = document.getElementById("range");
+  rbox.innerHTML = ranges.map(([l, n], i) => `<button data-n="${n}" class="${i === 3 ? "on" : ""}">${l}</button>`).join("");
+  rbox.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    rbox.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    const n = +b.dataset.n, from = n ? Math.max(0, s.dates.length - n) : 0;
+    const rebase = (arr) => { const v0 = arr[from]; return arr.map((v, i) => i < from || v == null ? null : v / v0); };
+    nav.data.labels = s.dates.slice(from);
+    nav.data.datasets[0].data = rebase(s.nav).slice(from);
+    nav.data.datasets[1].data = rebase(s.spy).slice(from);
+    nav.data.datasets[2].data = rebase(D.series_long_short).slice(from);
+    nav.update();
+  };
+  const sbox = document.getElementById("scale");
+  sbox.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    sbox.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    nav.options.scales.y.type = b.dataset.v; nav.update();
+  };
+
+  const P = D.periods;
+  new Chart(document.getElementById("perChart"), {type: "bar",
+    data: {labels: P.map(p => p.start.slice(0, 7)), datasets: [
+      {label: "Stratégie", data: P.map(p => p.strategy), backgroundColor: css("--series-1"), borderRadius: 4, borderSkipped: "start"},
+      {label: "SPY", data: P.map(p => p.spy), backgroundColor: css("--series-2"), borderRadius: 4, borderSkipped: "start"}]},
+    options: {responsive: true, maintainAspectRatio: false, animation: false,
+      interaction: {mode: "index", intersect: false},
+      plugins: {legend: {position: "top", align: "start", labels: {boxWidth: 12}},
+        tooltip: {callbacks: {title: i => `Du ${P[i[0].dataIndex].start} au ${P[i[0].dataIndex].end}`,
+          label: c => ` ${c.dataset.label} : ${pct(c.parsed.y)}`}}},
+      datasets: {bar: {categoryPercentage: 0.8, barPercentage: 0.9}},
+      scales: {x: {grid: {display: false}, ticks: {maxTicksLimit: 12}},
+        y: {grid: {color: grid}, border: {display: false}, ticks: {callback: v => pct(v, 0)}}}}});
+}
+</script>
+</body>
+</html>
