@@ -64,6 +64,17 @@ details td:nth-child(2) { text-align: left; white-space: normal; }
 #years td, #years th { padding: 7px 7px; }
 #years td.beat { font-weight: 650; }
 #years td.part { font-style: italic; }
+.nav { position: relative; height: 58px; margin-top: 10px; border: 1px solid var(--border); border-radius: 6px;
+  touch-action: none; user-select: none; cursor: crosshair; overflow: hidden; }
+.nav canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; opacity: .55; }
+.nav .win { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--s1) 14%, transparent);
+  border-left: 2px solid var(--s1); border-right: 2px solid var(--s1); cursor: grab; }
+.nav .win:active { cursor: grabbing; }
+.nav .h { position: absolute; top: 50%; width: 12px; height: 28px; margin-top: -14px; border-radius: 4px;
+  background: var(--surface); border: 1.5px solid var(--s1); cursor: ew-resize; }
+.nav .h.l { left: -7px; } .nav .h.r { right: -7px; }
+.navinfo { color: var(--ink-2); font-size: 13px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.head .seg { margin-left: 4px; }
 footer { color: var(--ink-2); font-size: 13px; margin-top: 26px; }
 </style>
 </head>
@@ -74,18 +85,24 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 26px; }
 
   <section class="card">
     <div class="head"><h2 id="t1">Depuis le départ du fonds le plus récent</h2>
+      <div class="seg rng" data-chart="c1"><button data-y="1">1 an</button><button data-y="3">3 ans</button><button data-y="5">5 ans</button><button data-y="0" class="on">Tout</button></div>
       <div class="seg" data-chart="c1"><button data-v="linear" class="on">Linéaire</button><button data-v="logarithmic">Log</button></div></div>
     <p class="note" id="n1"></p>
     <div class="legend" id="l1"></div>
     <div class="chart"><canvas id="c1" aria-label="Rendement cumulé depuis le départ commun"></canvas></div>
+    <div class="nav" id="nav-c1"><canvas></canvas><div class="win"><div class="h l"></div><div class="h r"></div></div></div>
+    <div class="navinfo" id="info-c1"></div>
   </section>
 
   <section class="card">
     <div class="head"><h2 id="t2">Depuis 2013</h2>
+      <div class="seg rng" data-chart="c2"><button data-y="1">1 an</button><button data-y="3">3 ans</button><button data-y="5">5 ans</button><button data-y="0" class="on">Tout</button></div>
       <div class="seg" data-chart="c2"><button data-v="linear">Linéaire</button><button data-v="logarithmic" class="on">Log</button></div></div>
     <p class="note" id="n2"></p>
     <div class="legend" id="l2"></div>
     <div class="chart"><canvas id="c2" aria-label="Rendement cumulé depuis 2013"></canvas></div>
+    <div class="nav" id="nav-c2"><canvas></canvas><div class="win"><div class="h l"></div><div class="h r"></div></div></div>
+    <div class="navinfo" id="info-c2"></div>
   </section>
 
   <section class="card">
@@ -207,13 +224,18 @@ function render(D) {
   document.getElementById("foot").textContent = `Mis à jour le ${D.generated_at} (heure de New York).`;
 }
 
+// rebase each series to 1 at the first value on or after index a, over [a, b]
+function rebased(arr, a, b) {
+  let i0 = a; while (i0 <= b && arr[i0] == null) i0++;
+  const base = arr[i0];
+  return arr.slice(a, b + 1).map((v, k) => v == null || a + k < i0 ? null : v / base);
+}
+
 function makeChart(canvasId, legendId, D, ids, from, scale) {
   const labels = D.dates.slice(from);
   const sets = ids.map(id => {
     const arr = D.series[id];
-    let i0 = from; while (i0 < arr.length && arr[i0] == null) i0++;
-    const base = arr[i0];
-    const data = arr.slice(from).map((v, k) => v == null || from + k < i0 ? null : v / base);
+    const data = rebased(arr, from, arr.length - 1);
     const [c, dash] = styleOf(id);
     const isBench = id === "SPY" || id === "QQQ";
     const color = css(c);
@@ -233,6 +255,8 @@ function makeChart(canvasId, legendId, D, ids, from, scale) {
                  ticks: {color: css("--ink-2"), callback: v => pct(v - 1, 0)},
                  title: {display: true, text: "Rendement cumulé", color: css("--ink-2")}}}}});
   charts[canvasId] = chart;
+  chart.$full = {labels, raw: ids.map(id => D.series[id].slice(from))};
+  if (document.getElementById("nav-" + canvasId)) makeNavigator(canvasId, chart, sets);
 
   // legend: click to hide/show, hover to highlight
   const box = document.getElementById(legendId);
@@ -246,7 +270,74 @@ function makeChart(canvasId, legendId, D, ids, from, scale) {
   });
 }
 
-document.querySelectorAll(".seg").forEach(seg => seg.onclick = e => {
+function setRange(chart, a, b) {
+  const F = chart.$full;
+  chart.data.labels = F.labels.slice(a, b + 1);
+  chart.data.datasets.forEach((d, j) => { d.data = rebased(F.raw[j], a, b); });
+  chart.update("none");
+}
+
+function makeNavigator(id, chart, sets) {
+  const nav = document.getElementById("nav-" + id), win = nav.querySelector(".win"), info = document.getElementById("info-" + id);
+  const F = chart.$full, n = F.labels.length, MIN = 20;
+  // overview: every series, thin, over the whole period (log scale so early years stay visible)
+  new Chart(nav.querySelector("canvas"), {type: "line",
+    data: {labels: F.labels, datasets: sets.map((s, j) => ({data: rebased(F.raw[j], 0, n - 1), borderColor: s.bc0, borderWidth: 1,
+      borderDash: s.borderDash, pointRadius: 0, tension: 0}))},
+    options: {responsive: true, maintainAspectRatio: false, animation: false, events: [],
+      layout: {padding: 0}, plugins: {legend: {display: false}, tooltip: {enabled: false}},
+      scales: {x: {display: false}, y: {display: false, type: "logarithmic"}}}});
+  const st = {a: 0, b: n - 1};
+  const W = () => nav.clientWidth;
+  const idx = x => Math.max(0, Math.min(n - 1, Math.round(x / W() * (n - 1))));
+  let raf = 0;
+  function draw() {
+    win.style.left = (st.a / (n - 1) * 100) + "%";
+    win.style.width = ((st.b - st.a) / (n - 1) * 100) + "%";
+    const yrs = (new Date(F.labels[st.b]) - new Date(F.labels[st.a])) / (365.25 * 864e5);
+    info.textContent = `Période affichée : du ${frDate(F.labels[st.a])} au ${frDate(F.labels[st.b])} (${yrs.toFixed(1).replace(".", ",")} ans) · base 0 % au début de la période · faites glisser la fenêtre ou ses poignées`;
+    cancelAnimationFrame(raf); raf = requestAnimationFrame(() => setRange(chart, st.a, st.b));
+  }
+  chart.$setWindow = (a, b) => { st.a = Math.max(0, a); st.b = Math.min(n - 1, b); draw(); };
+  let mode = null, grab = 0, span = 0;
+  nav.addEventListener("pointerdown", e => {
+    const r = nav.getBoundingClientRect(), x = e.clientX - r.left, i = idx(x);
+    if (e.target.classList.contains("l")) mode = "l";
+    else if (e.target.classList.contains("r")) mode = "r";
+    else if (e.target === win) { mode = "m"; grab = i - st.a; span = st.b - st.a; }
+    else { mode = "m"; span = st.b - st.a; grab = Math.round(span / 2); st.a = Math.max(0, Math.min(n - 1 - span, i - grab)); st.b = st.a + span; draw(); }
+    nav.setPointerCapture(e.pointerId); e.preventDefault();
+    clearPresets(id);
+  });
+  nav.addEventListener("pointermove", e => {
+    if (!mode) return;
+    const r = nav.getBoundingClientRect(), i = idx(e.clientX - r.left);
+    if (mode === "l") st.a = Math.min(i, st.b - MIN);
+    else if (mode === "r") st.b = Math.max(i, st.a + MIN);
+    else { st.a = Math.max(0, Math.min(n - 1 - span, i - grab)); st.b = st.a + span; }
+    draw();
+  });
+  const stop = () => { mode = null; };
+  nav.addEventListener("pointerup", stop); nav.addEventListener("pointercancel", stop);
+  draw();
+}
+
+function clearPresets(id) {
+  document.querySelectorAll(`.rng[data-chart="${id}"] button`).forEach(x => x.classList.remove("on"));
+}
+
+document.querySelectorAll(".rng").forEach(seg => seg.onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  e.stopImmediatePropagation();
+  seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+  const ch = charts[seg.dataset.chart], L = ch.$full.labels, n = L.length, yrs = +b.dataset.y;
+  if (!yrs) return ch.$setWindow(0, n - 1);
+  const d = new Date(L[n - 1]); d.setFullYear(d.getFullYear() - yrs);
+  const iso = d.toISOString().slice(0, 10);
+  ch.$setWindow(Math.max(0, L.findIndex(x => x >= iso)), n - 1);
+});
+
+document.querySelectorAll(".seg:not(.rng)").forEach(seg => seg.onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   seg.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
   const ch = charts[seg.dataset.chart]; ch.options.scales.y.type = b.dataset.v; ch.update();
