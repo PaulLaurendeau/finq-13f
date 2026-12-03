@@ -2,7 +2,7 @@
 
 Backtest et suivi quotidien d'une stratégie qui copie les positions 13F des gestionnaires les mieux classés. C'est une réplication de l'étude Tradytics *Can copying hedge fund holdings beat the market?* (2016–2026).
 
-Le tableau de bord est publié avec GitHub Pages à partir du dossier `docs/`.
+**Page web : https://paullaurendeau.github.io/finq-13f/** (publiée avec GitHub Pages à partir du dossier `docs/`).
 
 ## Ce que montre le site
 
