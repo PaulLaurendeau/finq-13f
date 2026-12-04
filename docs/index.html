@@ -75,6 +75,11 @@ details td:nth-child(2) { text-align: left; white-space: normal; }
 .nav .h.l { left: -7px; } .nav .h.r { right: -7px; }
 .navinfo { color: var(--ink-2); font-size: 13px; margin-top: 6px; font-variant-numeric: tabular-nums; }
 .head .seg { margin-left: 4px; }
+.bio { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.bio:last-child { border-bottom: none; }
+.bio h3 { font-size: 15px; margin: 0 0 4px; }
+.bio p { margin: 0; color: var(--ink); max-width: 900px; }
+.bio .meta { color: var(--ink-2); font-size: 13px; font-weight: 400; margin-left: 6px; }
 footer { color: var(--ink-2); font-size: 13px; margin-top: 26px; }
 </style>
 </head>
@@ -122,6 +127,11 @@ footer { color: var(--ink-2); font-size: 13px; margin-top: 26px; }
     <div class="head"><h2>Rendement par année civile</h2></div>
     <p class="note" id="yearnote"></p>
     <div class="scroll"><table id="years"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="head"><h2>Les gestionnaires</h2></div>
+    <div id="bios"></div>
   </section>
 
   <section class="card">
@@ -211,6 +221,10 @@ function render(D) {
         const beat = !b && spyY[k] && spyY[k].r != null && !v.partial && !spyY[k].partial ? v.r > spyY[k].r
                    : (!b && spyY[k] && k === y ? v.r > spyY[k].r : false);
         return `<td class="${sign(v.r)}${beat ? " beat" : ""}${v.partial ? " part" : ""}">${pct(v.r, 1)}</td>`; }).join("") + `</tr>`; }).join("");
+
+  // short profile of each manager
+  document.getElementById("bios").innerHTML = D.series_meta.filter(m => m.kind === "fund").map(m => { const t = D.table[m.id];
+    return `<div class="bio"><h3>${key(m.id)}${esc(m.label)}<span class="meta">copie depuis le ${frDate(t.start)} · ${pct(t.cagr)} par an · repli max ${pct(t.max_dd, 0)}</span></h3><p>${esc(m.description)}</p></div>`; }).join("");
 
   // positions
   const P = D.positions;

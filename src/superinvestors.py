@@ -109,7 +109,7 @@ def main():
     for f in sel["funds"]:
         nav = clone(f["id"], books, raw, ff)
         series[f["id"]] = nav
-        meta.append({"id": f["id"], "label": f["label"], "kind": "fund"})
+        meta.append({"id": f["id"], "label": f["label"], "kind": "fund", "description": f.get("description", "")})
     for b in sel["benchmarks"]:
         series[b["code"]] = ff[b["code"]].dropna()
         meta.append({"id": b["code"], "label": b["label"], "kind": "benchmark"})

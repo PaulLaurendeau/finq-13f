@@ -1,18 +1,60 @@
 {
   "top_holdings": 10,
   "funds": [
-    {"id": "madison-avenue", "label": "Madison Avenue"},
-    {"id": "elliott-management", "label": "Elliott"},
-    {"id": "whale-rock", "label": "Whale Rock"},
-    {"id": "duan-yongping", "label": "Duan Yongping"},
-    {"id": "duquesne-family-office", "label": "Druckenmiller"},
-    {"id": "sachem-head", "label": "Sachem Head"},
-    {"id": "renaissance-technologies", "label": "Renaissance"},
-    {"id": "donald-smith", "label": "Donald Smith"},
-    {"id": "fundsmith", "label": "Fundsmith"}
+    {
+      "id": "madison-avenue",
+      "label": "Madison Avenue",
+      "description": "Fondé à New York en 2018 par Eli Samaha, diplômé en mathématiques de Dartmouth. Approche valeur opportuniste (long/short actions), avec un portefeuille très concentré : les dix premières positions forment l'essentiel de la partie déclarée. Surtout des petites et moyennes capitalisations et des situations particulières (Graham Holdings, CoStar…). Clientèle institutionnelle : fondations universitaires, hôpitaux. Historique 13F court (depuis 2020) ; l'année 2026 doit beaucoup à SanDisk."
+    },
+    {
+      "id": "elliott-management",
+      "label": "Elliott",
+      "description": "Fondé en 1977 par Paul Singer, Elliott est l'un des plus grands fonds activistes au monde. Il prend des participations importantes pour pousser les directions à changer de cap (Phillips 66, Southwest Airlines, Hewlett Packard Enterprise, Suncor…), et pratique aussi la dette en difficulté et l'arbitrage. Le 13F ne montre que ses actions américaines ; sous son numéro SEC actuel, il commence en 2020."
+    },
+    {
+      "id": "whale-rock",
+      "label": "Whale Rock",
+      "description": "Fondé à Boston en 2006 par Alex Sacerdote, ancien gestionnaire de portefeuilles technologiques chez Fidelity. Spécialiste des technologies, des médias et des télécoms, il cherche les entreprises au début de la phase d'adoption rapide d'une technologie (« courbe en S »), et investit aussi dans des sociétés non cotées. Rendements très élevés en phase haussière, mais replis profonds (−47 % pour la copie en 2022)."
+    },
+    {
+      "id": "duan-yongping",
+      "label": "Duan Yongping",
+      "description": "Entrepreneur chinois, fondateur de BBK Electronics (dont sont issues les marques Oppo et Vivo), souvent surnommé le « Buffett chinois ». Il investit sa fortune personnelle par H&H International selon les principes de Buffett et Munger : peu de titres, entreprises qu'il comprend, conservation très longue. Apple représente de 40 à 60 % du portefeuille, suivie de Berkshire Hathaway et PDD. 13F depuis 2019."
+    },
+    {
+      "id": "duquesne-family-office",
+      "label": "Druckenmiller",
+      "description": "Stanley Druckenmiller a dirigé Duquesne Capital de 1981 à 2010 (environ 30 % par an sans année négative) et géré le fonds Quantum de George Soros, dont le célèbre pari contre la livre sterling en 1992. Depuis 2010, Duquesne Family Office gère sa fortune personnelle. Style macro discrétionnaire : quelques grandes convictions, souvent sur des thèmes de croissance (IA, biotechnologie), avec des changements rapides. Le 13F ne montre ni ses devises, ni ses obligations, ni ses contrats à terme."
+    },
+    {
+      "id": "sachem-head",
+      "label": "Sachem Head",
+      "description": "Fondé en 2012 par Scott Ferguson, premier analyste et associé de Bill Ackman chez Pershing Square. Fonds activiste et événementiel, réputé moins combatif que ses pairs : il prend des participations importantes dans une dizaine de sociétés et travaille avec les conseils d'administration (Ferguson a siégé à celui d'US Foods). Portefeuille concentré, souvent exposé aux fusions et acquisitions."
+    },
+    {
+      "id": "renaissance-technologies",
+      "label": "Renaissance",
+      "description": "Fondée en 1982 par le mathématicien Jim Simons (décédé en 2024), pionnière de la gestion quantitative : des modèles statistiques décident des achats et des ventes, sur des milliers de titres. Son célèbre fonds Medallion est réservé aux employés ; le 13F reflète surtout les fonds ouverts aux clients extérieurs. Les dix premières positions n'en représentent qu'une petite part, d'où une copie assez proche du marché."
+    },
+    {
+      "id": "donald-smith",
+      "label": "Donald Smith",
+      "description": "Fondée en 1980 à New York par Donald G. Smith, ancien gestionnaire chez Capital Research, décédé en 2019. Elle est aujourd'hui dirigée par Richard Greenberg et Jon Hartsel. Valeur profonde stricte : achat de sociétés délaissées qui se négocient sous leur valeur comptable tangible (location d'avions, mines d'or, énergie, assurance, construction résidentielle), et patience jusqu'à la revalorisation. Peut traverser de longues périodes difficiles, comme 2014-2019."
+    },
+    {
+      "id": "fundsmith",
+      "label": "Fundsmith",
+      "description": "Fondé à Londres en 2010 par Terry Smith. Sa devise résume l'approche : acheter de bonnes entreprises, ne pas les payer trop cher, puis ne rien faire. Entreprises de grande qualité, très rentables et peu endettées (Microsoft, Stryker, Philip Morris…), conservées longtemps avec très peu de rotation. Excellent jusqu'en 2021, plus discret depuis 2022."
+    }
   ],
   "benchmarks": [
-    {"code": "SPY", "label": "S&P 500 (SPY)"},
-    {"code": "QQQ", "label": "Nasdaq-100 (QQQ)"}
+    {
+      "code": "SPY",
+      "label": "S&P 500 (SPY)"
+    },
+    {
+      "code": "QQQ",
+      "label": "Nasdaq-100 (QQQ)"
+    }
   ]
 }
